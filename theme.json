@@ -127,37 +127,37 @@
 			"spacingSizes": [
 				{
 					"name": "1",
-					"size": "calc(8px + 1.5625vw)",
+					"size": "clamp(0.5rem, 0.4rem + 0.5vw, 0.75rem)",
 					"slug": "20"
 				},
 				{
 					"name": "2",
-					"size": "calc(12px + 1.5625vw)",
+					"size": "clamp(0.75rem, 0.6rem + 0.75vw, 1rem)",
 					"slug": "30"
 				},
 				{
 					"name": "3",
-					"size": "calc(16px + 1.5625vw)",
+					"size": "clamp(1rem, 0.85rem + 1vw, 1.5rem)",
 					"slug": "40"
 				},
 				{
 					"name": "4",
-					"size": "calc(20px + 1.5625vw)",
+					"size": "clamp(1.5rem, 1.1rem + 1.5vw, 2.5rem)",
 					"slug": "50"
 				},
 				{
 					"name": "5",
-					"size": "calc(24px + 1.5625vw)",
+					"size": "clamp(2rem, 1.4rem + 2vw, 3.5rem)",
 					"slug": "60"
 				},
 				{
 					"name": "6",
-					"size": "calc(28px + 1.5625vw)",
+					"size": "clamp(3rem, 2rem + 2.5vw, 5rem)",
 					"slug": "70"
 				},
 				{
 					"name": "7",
-					"size": "calc(32px + 1.5625vw)",
+					"size": "clamp(4rem, 2.5rem + 3.5vw, 7rem)",
 					"slug": "80"
 				}
 			],
@@ -248,10 +248,10 @@
 							]
 						},
 						{
-							"fontFamily": "DM Sans",
+							"fontFamily": "DM Mono",
 							"fontStretch": "normal",
 							"fontStyle": "italic",
-							"fontWeight": "700",
+							"fontWeight": "500",
 							"src": [
 								"file:./assets/fonts/dm-mono/dm-mono-500italic.woff2"
 							]
@@ -266,7 +266,7 @@
 							]
 						},
 						{
-							"fontFamily": "DM Sans",
+							"fontFamily": "DM Mono",
 							"fontStretch": "normal",
 							"fontStyle": "italic",
 							"fontWeight": "300",
@@ -283,47 +283,47 @@
 			"fontSizes": [
 				{
 					"fluid": {
-						"max": "1rem",
-						"min": "0.85rem"
+						"max": "0.9375rem",
+						"min": "0.875rem"
 					},
 					"name": "small",
-					"size": "0.85rem",
+					"size": "0.875rem",
 					"slug": "small"
 				},
 				{
 					"fluid": {
-						"max": "1rem",
+						"max": "1.125rem",
 						"min": "1rem"
 					},
 					"name": "Medium",
-					"size": "1.1rem",
+					"size": "1.0625rem",
 					"slug": "medium"
 				},
 				{
 					"fluid": {
-						"max": "1.8rem",
-						"min": "1.25rem"
+						"max": "1.45rem",
+						"min": "1.2rem"
 					},
 					"name": "Large",
-					"size": "1.999rem",
+					"size": "1.35rem",
 					"slug": "large"
 				},
 				{
 					"fluid": {
-						"max": "2.8rem",
+						"max": "2.5rem",
 						"min": "1.65rem"
 					},
 					"name": "Extra Large",
-					"size": "2.827rem",
+					"size": "2rem",
 					"slug": "x-large"
 				},
 				{
 					"fluid": {
 						"max": "3.2rem",
-						"min": "2.8rem"
+						"min": "2.25rem"
 					},
 					"name": "2X Large",
-					"size": "3.2rem",
+					"size": "2.75rem",
 					"slug": "xx-large"
 				}
 			]
@@ -533,8 +533,8 @@
 				},
 				"spacing": {
 					"margin": {
-						"bottom": "1.25rem",
-						"top": "1.25rem"
+						"bottom": "0.5em",
+						"top": "1.25em"
 					}
 				},
 				"typography": {
@@ -644,9 +644,9 @@
 					}
 				},
 				"typography": {
-					"fontSize": "var(--wp--preset--font-size--medium)",
+					"fontSize": "var(--wp--preset--font-size--small)",
 					"fontStyle": "normal",
-					"fontWeight": "600",
+					"fontWeight": "700",
 					"lineHeight": "1.4"
 				}
 			},
@@ -735,52 +735,73 @@
 				},
 				"typography": {
 					"fontSize": "var(--wp--preset--font-size--small)",
-					"fontWeight": "600",
+					"fontWeight": "700",
 					"letterSpacing": "0.01em",
 					"textTransform": "uppercase"
 				}
 			},
 			"h1": {
 				"typography": {
-					"fontSize": "var(--wp--preset--font-size--x-large)",
+					"fontSize": "var(--wp--preset--font-size--xx-large)",
+					"fontWeight": "400",
 					"lineHeight": "1.1"
 				}
 			},
 			"h2": {
+				"spacing": {
+					"margin": {
+						"bottom": "0.5em",
+						"top": "1.25em"
+					}
+				},
 				"typography": {
-					"fontSize": "var(--wp--preset--font-size--large)",
-					"lineHeight": "1.1"
+					"fontSize": "var(--wp--preset--font-size--x-large)",
+					"fontWeight": "700",
+					"lineHeight": "1.15"
 				}
 			},
 			"h3": {
+				"spacing": {
+					"margin": {
+						"bottom": "0.4em",
+						"top": "1.1em"
+					}
+				},
 				"typography": {
-					"fontSize": "var(--wp--preset--font-size--medium)"
+					"fontSize": "var(--wp--preset--font-size--large)",
+					"fontWeight": "700",
+					"lineHeight": "1.25"
 				}
 			},
 			"h4": {
 				"typography": {
-					"fontSize": "var(--wp--preset--font-size--medium)"
+					"fontSize": "var(--wp--preset--font-size--large)",
+					"fontWeight": "700",
+					"lineHeight": "1.3"
 				}
 			},
 			"h5": {
 				"typography": {
-					"fontSize": "var(--wp--preset--font-size--medium)",
+					"fontSize": "var(--wp--preset--font-size--small)",
 					"fontStyle": "normal",
 					"fontWeight": "700",
+					"letterSpacing": "0.04em",
 					"textTransform": "uppercase"
 				}
 			},
 			"h6": {
 				"typography": {
-					"fontSize": "var(--wp--preset--font-size--medium)",
+					"fontSize": "var(--wp--preset--font-size--small)",
+					"fontWeight": "700",
+					"letterSpacing": "0.04em",
 					"textTransform": "uppercase"
 				}
 			},
 			"heading": {
 				"typography": {
 					"fontStyle": "normal",
-					"fontWeight": "500",
-					"lineHeight": "1.4"
+					"fontWeight": "700",
+					"lineHeight": "1.25"
 				}
 			},
 			"link": {
@@ -813,7 +834,7 @@
 		"spacing": {
 			"blockGap": "var(--wp--preset--spacing--40)",
 			"padding": {
-				"bottom": "0px",
+				"bottom": "var(--wp--preset--spacing--40)",
 				"left": "var(--wp--preset--spacing--30)",
 				"right": "var(--wp--preset--spacing--30)",
 				"top": "var(--wp--preset--spacing--40)"
@@ -822,7 +843,7 @@
 		"typography": {
 			"fontFamily": "var(--wp--preset--font-family--dm-sans)",
 			"fontSize": "var(--wp--preset--font-size--medium)",
-			"lineHeight": "1.7"
+			"lineHeight": "1.65"
 		}
 	},
 	"templateParts": [

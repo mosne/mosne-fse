@@ -7,7 +7,7 @@
     --wp--preset--selected-work--width: 8vw;
     --wp--preset--selected-work--height: 52px;
     --wp--preset--selected-work-tooltip--size: 120px;
-    --wp--preset--selected-work-tooltip--font-size: .65em;
+    --wp--preset--selected-work-tooltip--font-size: var(--wp--preset--font-size--small);
     --wp--preset--selected-work-tooltip--background: var(--wp--preset--color--contrast);
     --wp--preset--selected-work-tooltip--color: var(--wp--preset--color--base);
     position: relative;
@@ -125,7 +125,7 @@
       --wp--preset--selected-work--width: 36px;
       --wp--preset--selected-work--height: 130px;
       --wp--preset--selected-work-tooltip--size: 275px;
-      --wp--preset--selected-work-tooltip--font-size: .85em;
+      --wp--preset--selected-work-tooltip--font-size: var(--wp--preset--font-size--medium);
       &__tax {
         pointer-events: none;
       }

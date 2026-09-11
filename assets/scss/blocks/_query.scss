@@ -7,7 +7,7 @@
     .wp-block-post-template {
       display: grid;
       grid-template-columns: repeat(6, 1fr) !important;
-      gap: 32px;
+      gap: var(--wp--preset--spacing--40);
     }
 
     .wp-block-post {

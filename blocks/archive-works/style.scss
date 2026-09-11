@@ -3,7 +3,7 @@
 
 .wp-block-acf-archive-works {
   --wp--preset--archive-works--sticky-top:10vh;
-  --wp--preset--archive-works--year--font-size: clamp(2rem, 10vw, 10rem);
+  --wp--preset--archive-works--year--font-size: clamp(2rem, 4vw + 1rem, 3.25rem);
   .wp-block-post-template{
     margin-left: 0;
     padding-left: 0;
