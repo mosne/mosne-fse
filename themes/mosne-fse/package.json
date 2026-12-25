@@ -6,5 +6,8 @@
 		"start": "wp-scripts start --experimental-modules",
 		"lint:js": "wp-scripts lint-js",
 		"lint:css": "wp-scripts lint-style"
+	},
+	"dependencies": {
+		"oneloop.js": "5.4.2"
 	}
 }

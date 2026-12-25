@@ -20,7 +20,6 @@ const scriptsConfig = {
 	...scripts,
 	entry: {
 		index: path.resolve( process.cwd(), 'src/index.js' ),
-		scripts: path.resolve( process.cwd(), 'src/scripts.js' ),
 		'blocks/selected-works/index': path.resolve(
 			process.cwd(),
 			'blocks/selected-works/index.js'
@@ -51,10 +50,11 @@ const scriptsConfig = {
 	),
 };
 
-/** Script modules: the view.js files that use the Interactivity API. */
+/** Script modules: the theme's own JavaScript, and the blocks' view.js files. */
 const modulesConfig = {
 	...modules,
 	entry: {
+		theme: path.resolve( process.cwd(), 'src/theme.js' ),
 		'blocks/selected-works/view': path.resolve(
 			process.cwd(),
 			'blocks/selected-works/view.js'

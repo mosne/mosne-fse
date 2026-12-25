@@ -6,7 +6,7 @@
  */
 function mosne_fse_enqueue_assets(): void {
 	$style_path  = '/dist/style-index.css';
-	$script_path = '/dist/scripts.js';
+	$script_path = '/dist/theme.js';
 	$style_file  = get_theme_file_path( $style_path );
 	$script_file = get_theme_file_path( $script_path );
 
@@ -20,21 +20,14 @@ function mosne_fse_enqueue_assets(): void {
 		);
 	}
 
-	if ( file_exists( $script_file ) && filesize( $script_file ) > 0 ) {
-		$asset_file = get_theme_file_path( '/dist/scripts.asset.php' );
-		$asset      = file_exists( $asset_file )
-			? include $asset_file
-			: [
-				'dependencies' => [],
-				'version'      => (string) filemtime( $script_file ),
-			];
+	if ( file_exists( $script_file ) ) {
+		$asset = require get_theme_file_path( '/dist/theme.asset.php' );
 
-		wp_enqueue_script(
-			'mosne-fse-scripts',
+		wp_enqueue_script_module(
+			'mosne-fse-theme',
 			get_theme_file_uri( $script_path ),
 			$asset['dependencies'],
-			$asset['version'],
-			true
+			$asset['version']
 		);
 	}
 }

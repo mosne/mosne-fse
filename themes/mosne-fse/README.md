@@ -18,10 +18,11 @@ mosne-fse/
 ├── src/                    # Theme asset sources
 │   ├── index.js            # Imports global styles
 │   ├── style.scss          # Global SCSS entry
-│   └── scripts.js          # Global frontend JS (empty for now)
+│   ├── theme.js            # Global frontend JS: imports the custom cursor
+│   └── cursor.js           # Custom cursor
 ├── dist/                   # Compiled, optimized assets (committed)
 │   ├── style-index.css     # Global CSS (@wordpress/scripts naming)
-│   ├── scripts.js
+│   ├── theme.js
 │   └── blocks/<slug>/      # Per-block CSS / view JS
 ├── assets/
 │   ├── scss/               # Shared SCSS partials (variables, mixins, core blocks)
@@ -85,11 +86,18 @@ After changing SCSS or JS, run `npm run build` (or keep `npm start` running) bef
 [`inc/assets.php`](inc/assets.php) enqueues:
 
 - `dist/style-index.css`
-- `dist/scripts.js` (dependencies/version from `dist/scripts.asset.php` when present)
+- `dist/theme.js`, as a script module (dependencies/version from `dist/theme.asset.php`)
 
 Editor styles use the same CSS via `add_editor_style( 'dist/style-index.css' )`.
 
 There is **no jQuery** dependency. Interactive blocks use the WordPress Interactivity API.
+
+### Custom cursor
+
+The same as in mosne-base, in the [mosne-ai scaffold](https://github.com/mosne/mosne-ai/blob/main/docs/design/mosne-base.md#custom-cursor): a dot trails the mouse, grows over links and buttons, and inverts the colors under it. The normal cursor stays visible. It doesn't load for touch, reduced motion or forced colors.
+
+- Movement: `src/cursor.js`, with [OneLoop.js](https://oneloopjs.com/). Size and growth: `assets/scss/blocks/_cursor.scss`.
+- To remove it: its line in `src/theme.js`, those two files, the line in `src/style.scss`, and `npm uninstall oneloop.js -w themes/mosne-fse`.
 
 ### Blocks
 
