@@ -29,4 +29,4 @@ It goes one way only. On the live server it reads the database and the uploads, 
 - **Users:** they are copied, so sign in locally with a live username and password.
 - **Personal data:** the copy and its backups contain users and comments. Never commit or share them.
 - **Site Editor:** its changes to templates are in the database, so they are copied too and override the theme's files.
-- **ACF Pro:** install it on the local site by hand, once. Without it, the `acf/*` blocks show nothing.
+- **ACF Pro:** install it on the local site by hand, once. Without it, the `acf/*` blocks show nothing and the works don't exist. If you install it after a copy, open Settings > Permalinks once, or the works return "page not found".
