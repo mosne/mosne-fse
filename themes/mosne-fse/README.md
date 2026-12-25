@@ -18,7 +18,7 @@ mosne-fse/
 ├── src/                    # Theme asset sources
 │   ├── index.js            # Imports global styles
 │   ├── style.scss          # Global SCSS entry
-│   └── scripts.js          # Global frontend JS (vanilla)
+│   └── scripts.js          # Global frontend JS (empty for now)
 ├── dist/                   # Compiled, optimized assets (committed)
 │   ├── style-index.css     # Global CSS (@wordpress/scripts naming)
 │   ├── scripts.js
@@ -89,7 +89,7 @@ After changing SCSS or JS, run `npm run build` (or keep `npm start` running) bef
 
 Editor styles use the same CSS via `add_editor_style( 'dist/style-index.css' )`.
 
-There is **no jQuery** dependency. Frontend scripts are vanilla JS.
+There is **no jQuery** dependency. Interactive blocks use the WordPress Interactivity API.
 
 ### Blocks
 
