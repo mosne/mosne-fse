@@ -7,14 +7,17 @@ process.env.BABEL_CACHE_DIRECTORY = path.join(
 	'../../node_modules/.cache/babel-loader'
 );
 
-const defaultConfig = require( '@wordpress/scripts/config/webpack.config' );
+const [
+	scripts,
+	modules,
+] = require( '@wordpress/scripts/config/webpack.config' );
 
 /**
  * CSS-only entries: import the SCSS from a thin JS file so @wordpress/scripts
  * emits `{stylesheet}-{entry}.css` (e.g. style-index.css), matching create-block.
  */
-module.exports = {
-	...defaultConfig,
+const scriptsConfig = {
+	...scripts,
 	entry: {
 		index: path.resolve( process.cwd(), 'src/index.js' ),
 		scripts: path.resolve( process.cwd(), 'src/scripts.js' ),
@@ -30,10 +33,6 @@ module.exports = {
 			process.cwd(),
 			'blocks/custom-gallery/index.js'
 		),
-		'blocks/custom-gallery/view': path.resolve(
-			process.cwd(),
-			'blocks/custom-gallery/view.js'
-		),
 		'blocks/circle/index': path.resolve(
 			process.cwd(),
 			'blocks/circle/index.js'
@@ -48,10 +47,27 @@ module.exports = {
 		),
 	},
 	output: {
-		...defaultConfig.output,
+		...scripts.output,
 		path: path.resolve( process.cwd(), 'dist' ),
 	},
-	plugins: defaultConfig.plugins.filter(
+	plugins: scripts.plugins.filter(
 		( plugin ) => plugin.constructor.name !== 'RtlCssPlugin'
 	),
 };
+
+/** Script modules: the view.js files that use the Interactivity API. */
+const modulesConfig = {
+	...modules,
+	entry: {
+		'blocks/custom-gallery/view': path.resolve(
+			process.cwd(),
+			'blocks/custom-gallery/view.js'
+		),
+	},
+	output: {
+		...modules.output,
+		path: path.resolve( process.cwd(), 'dist' ),
+	},
+};
+
+module.exports = [ scriptsConfig, modulesConfig ];

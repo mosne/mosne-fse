@@ -1,179 +1,75 @@
-class MosneCarousel {
-	/**
-	 * @param {HTMLElement} element
-	 * @param {Object}      opts
-	 */
-	constructor( element, opts ) {
-		this.element = element;
-		this.opts = opts;
-		this.isActive = false;
-		this.carousel = element.querySelector( '.m-carousel__wrapper' );
-		this.dots = element.querySelector( '.m-carousel__dots' );
-		this.counterCurrent = element.querySelector( '.m-carousel__current' );
-		this.counterTot = element.querySelector( '.m-carousel__tot' );
-		this.nav = element.querySelector( '.m-carousel__nav' );
-		this.next = element.querySelector( '.m-carousel__next' );
-		this.prev = element.querySelector( '.m-carousel__prev' );
-		this.elements = element.querySelectorAll( '.m-carousel__slide' );
-		this.tot = this.elements.length;
-		this.counterActive = [];
-		this.scrollArg = {
-			behavior: 'smooth',
-			block: 'center',
-			inline: 'left',
-		};
-		this.init();
-	}
+import { getContext, getElement, store } from '@wordpress/interactivity';
 
-	init() {
-		if ( this.isActive ) {
-			return false;
-		}
+const idleTimers = new WeakMap();
 
-		const self = this;
-		this.isActive = true;
-		this.dots.innerHTML = '';
-		this.counterTot.innerHTML = this.tot;
+const isLast = ( { index, count } ) => index >= count - 1;
 
-		Array.prototype.forEach.call( this.elements, function ( el, i ) {
-			const button = document.createElement( 'button' );
-			button.innerHTML =
-				'<span class="sr-only">Go to slide ' + ( i + 1 ) + '<span>';
-			button.classList.add( 'm-carousel__dot' );
-			button.onclick = function () {
-				self.elements[ i ].scrollIntoView( self.scrollArg );
-				self.elements[ i ].focus();
-			};
-			self.dots.appendChild( button );
-		} );
+/**
+ * Scrolls to an image. The stylesheet decides if the movement is smooth.
+ *
+ * @param {number} index The image, counted from 0.
+ */
+function goTo( index ) {
+	const context = getContext();
+	const { ref } = getElement();
+	const track = ref
+		.closest( '.m-carousel' )
+		.querySelector( '.m-carousel__wrapper' );
+	const next = Math.min( Math.max( index, 0 ), context.count - 1 );
 
-		this.next.onclick = function () {
-			const target = self.counterActive[ self.counterActive.length - 1 ];
-			self.elements[ target ].focus();
-			self.elements[ target ].scrollIntoView( self.scrollArg );
-		};
-		this.prev.onclick = function () {
-			const target = self.counterActive[ 0 ] - 2;
-			self.elements[ target ].focus();
-			self.elements[ target ].scrollIntoView( self.scrollArg );
-		};
+	context.index = next;
+	track.scrollTo( {
+		left: track.children[ next ].offsetLeft - track.children[ 0 ].offsetLeft,
+	} );
 
-		this.dotsButtons = this.dots.querySelectorAll( '.m-carousel__dot' );
-
-		this.observer = new IntersectionObserver(
-			function ( entries ) {
-				entries.forEach( function ( entry ) {
-					const idx = self.indexInParent( entry.target );
-					if ( entry.isIntersecting ) {
-						entry.target.classList.add(
-							'm-carousel__slide-current'
-						);
-						self.dotsButtons[ idx ].classList.add(
-							'm-carousel__dot-active'
-						);
-						self.counterActive.push( idx + 1 );
-						self.status = idx;
-					} else {
-						entry.target.classList.remove(
-							'm-carousel__slide-current'
-						);
-						self.dotsButtons[ idx ].classList.remove(
-							'm-carousel__dot-active'
-						);
-						self.counterActive = self.counterActive.filter(
-							( e ) => e !== idx + 1
-						);
-					}
-				} );
-
-				const activated = entries.reduce( function ( max, entry ) {
-					return entry.intersectionRatio > max.intersectionRatio
-						? entry
-						: max;
-				} );
-				if ( activated.intersectionRatio > 0 ) {
-					const currentIndex = activated.target;
-					self.renderCounter();
-					self.renderNav( currentIndex );
-				}
-			},
-			{
-				root: self.carousel,
-				threshold: 0.95,
-			}
-		);
-
-		Array.prototype.forEach.call( this.elements, function ( el, i ) {
-			el.setAttribute( 'id', 'slide-' + i );
-			el.setAttribute( 'tabindex', 0 );
-			self.observer.observe( self.elements[ i ] );
-		} );
-	}
-
-	/**
-	 * @param {Node} node
-	 * @return {number}
-	 */
-	indexInParent( node ) {
-		const children = node.parentNode.childNodes;
-		let num = 0;
-		for ( let i = 0; i < children.length; i++ ) {
-			if ( children[ i ] === node ) {
-				return num;
-			}
-			if ( children[ i ].nodeType === 1 ) {
-				num++;
-			}
-		}
-		return -1;
-	}
-
-	/**
-	 * @param {HTMLElement} containerEl
-	 * @param {string}      classToRemove
-	 */
-	resetClass( containerEl, classToRemove ) {
-		const targetElements = containerEl.querySelectorAll(
-			'.' + classToRemove
-		);
-		Array.prototype.forEach.call( targetElements, function ( el ) {
-			el.classList.remove( classToRemove );
-		} );
-	}
-
-	renderCounter() {
-		this.counterActive.sort();
-		const currentRender = this.counterActive.join( ', ' );
-		if ( '' !== currentRender ) {
-			this.counterCurrent.innerHTML = currentRender;
-		}
-	}
-
-	/**
-	 * @param {Element} current
-	 */
-	renderNav( current ) {
-		this.resetClass( this.nav, 'm-carousel__hide' );
-		const currentIdx = this.indexInParent( current );
-		if ( 0 === currentIdx ) {
-			this.prev.classList.add( 'm-carousel__hide' );
-		}
-		if ( this.tot - 1 === currentIdx ) {
-			this.next.classList.add( 'm-carousel__hide' );
-		}
+	// Prev and Next disappear at the ends: keep the keyboard in the gallery.
+	if (
+		( ref.matches( '.m-carousel__prev' ) && next === 0 ) ||
+		( ref.matches( '.m-carousel__next' ) && isLast( context ) )
+	) {
+		track.focus( { preventScroll: true } );
 	}
 }
 
-const mosneCarouselOptions = {
-	dots: true,
-	nav: false,
-	scrollbar: false,
-	counter: true,
-};
-
-document.addEventListener( 'DOMContentLoaded', function () {
-	const mCarousel = document.querySelectorAll( '.m-carousel' );
-	Array.prototype.forEach.call( mCarousel, function ( el ) {
-		new MosneCarousel( el, mosneCarouselOptions );
-	} );
+store( 'mosne-fse/custom-gallery', {
+	// custom-gallery.php computes the same values for the first paint.
+	state: {
+		get number() {
+			return getContext().index + 1;
+		},
+		get isAtStart() {
+			return getContext().index === 0;
+		},
+		get isAtEnd() {
+			return isLast( getContext() );
+		},
+		get isCurrent() {
+			const { position, index } = getContext();
+			return position === index;
+		},
+	},
+	actions: {
+		previous: () => goTo( getContext().index - 1 ),
+		next: () => goTo( getContext().index + 1 ),
+		select: () => goTo( getContext().position ),
+		// After a swipe or the arrow keys. Waits for the scroll to stop, so the
+		// images passing by on the way to another one don't count.
+		scrolled() {
+			const context = getContext();
+			const { ref } = getElement();
+			clearTimeout( idleTimers.get( ref ) );
+			idleTimers.set(
+				ref,
+				setTimeout( () => {
+					const [ first, second ] = ref.children;
+					if ( second ) {
+						context.index = Math.round(
+							ref.scrollLeft /
+								( second.offsetLeft - first.offsetLeft )
+						);
+					}
+				}, 100 )
+			);
+		},
+	},
 } );

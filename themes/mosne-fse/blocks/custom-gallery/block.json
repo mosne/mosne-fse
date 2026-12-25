@@ -3,7 +3,7 @@
   "title": "Custom gallery",
   "description": "Works block.",
   "style": "file:../../dist/blocks/custom-gallery/style-index.css",
-  "viewScript": "file:../../dist/blocks/custom-gallery/view.js",
+  "viewScriptModule": "file:../../dist/blocks/custom-gallery/view.js",
   "category": "formatting",
   "icon": "admin-comments",
   "keywords": ["images", "gallery"],
@@ -12,6 +12,7 @@
     "renderTemplate": "custom-gallery.php"
   },
   "supports": {
+    "interactivity": true,
     "align": false,
     "anchor": true,
     "alignContent": true,

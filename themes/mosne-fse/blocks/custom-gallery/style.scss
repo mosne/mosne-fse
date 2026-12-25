@@ -89,11 +89,6 @@
     max-width: $size;
     aspect-ratio: 1920/1080;
     scroll-snap-align: center; // or start | center | end
-
-
-    &-current {
-      background: transparent;
-    }
   }
 
   &__content {
@@ -127,9 +122,6 @@
     }
   }
 
-  &__hide {
-    display: none;
-  }
   &__dots {
     display: flex;
     margin-top: 10px;
@@ -147,7 +139,7 @@
     margin: 3px;
     border-radius: 100%;
     transition: all 0.35s ease;
-    &-active,
+    &[aria-current="true"],
     &:hover {
       background: var(--carousel--theme--color,black);
     }
@@ -170,6 +162,15 @@
       color: var(--wp--preset--color--base);
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__wrapper {
+      scroll-behavior: auto;
+    }
+
+    &__slide,
+    &__dot {
+      transition: none;
+    }
+  }
 }
-
-

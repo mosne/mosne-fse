@@ -43,6 +43,15 @@ Each block is a folder in `src/`, compiled into `build/`. Its name starts with t
 
 `themes/mosne-fse/` still has its own `webpack.config.js` and compiles into `dist/`, which is in Git. That lasts until its blocks are rebuilt. The rest of this guide applies to it: run npm from the root folder.
 
+Its JavaScript is moving to the Interactivity API, one block at a time. The look must not change.
+
+| Block | State |
+| --- | --- |
+| `acf/custom-gallery`, the images of a work | Done. Store `mosne-fse/custom-gallery` |
+| `acf/selected-works` | Still vanilla JavaScript |
+
+A block that has moved declares `viewScriptModule` in its `block.json`, and its `view.js` goes in `modulesConfig` in the theme's `webpack.config.js`. WordPress only fills in the directives when the block's HTML is well formed: a stray closing tag leaves them all unprocessed.
+
 ## Rules
 
 - List each workspace by its path in the root `package.json`, never as `plugins/*` or `themes/*`. A plugin or theme installed only on your site can have a `package.json` too, and npm would install its packages and run its build.

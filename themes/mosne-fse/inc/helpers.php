@@ -18,9 +18,9 @@ function mosne_image(int $image_id, string $size = 'large', string $mode = 'figu
         $html .= '<figure class="wp-block-image size-'.$size.'">' . $image;
 
         if (!empty($caption)) {
-            $html .= '<figcaption>'.$caption;
+            $html .= '<figcaption>' . wp_kses_post($caption) . '</figcaption>';
         }
-        $html .= $caption . '</figcaption></figure>';
+        $html .= '</figure>';
     } else {
         // image only
         $html .= $image;

@@ -113,7 +113,7 @@ ACF render templates (`acf.renderTemplate`) stay next to `block.json` and are un
 
 1. Create `blocks/my-block/` with `block.json`, render PHP, `style.scss`, and `index.js` (`import './style.scss';`).
 2. Add `view.js` only if the block needs frontend JS.
-3. Point `style` / `viewScript` in `block.json` at the matching files under `dist/blocks/my-block/`.
+3. Point `style` / `viewScriptModule` (Interactivity API) in `block.json` at the matching files under `dist/blocks/my-block/`.
 4. Add webpack entries in [`webpack.config.js`](webpack.config.js).
 5. Run `npm run build`.
 
