@@ -1,0 +1,5 @@
+// Shows where each slide ends, since an empty one has nothing to see.
+.wp-block-mosne-blocks-slider__track > .wp-block-mosne-blocks-slide {
+	outline: 1px dashed color-mix(in srgb, currentcolor 30%, transparent);
+	outline-offset: -1px;
+}

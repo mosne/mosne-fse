@@ -1,0 +1,54 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mosne-blocks/slider",
+	"version": "0.1.0",
+	"title": "Slider",
+	"category": "design",
+	"icon": "slides",
+	"description": "Slides that visitors swipe or browse with arrows and dots. Each slide holds any blocks.",
+	"keywords": [ "carousel", "testimonials", "slideshow" ],
+	"textdomain": "mosne-blocks",
+	"attributes": {
+		"columns": { "type": "integer", "default": 1 },
+		"showArrows": { "type": "boolean", "default": true },
+		"showDots": { "type": "boolean", "default": true },
+		"label": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"align": [ "wide", "full" ],
+		"anchor": true,
+		"html": false,
+		"interactivity": true,
+		"color": { "background": true, "text": true },
+		"spacing": { "margin": [ "top", "bottom" ], "padding": true }
+	},
+	"example": {
+		"attributes": { "columns": 2 },
+		"innerBlocks": [
+			{
+				"name": "mosne-blocks/slide",
+				"innerBlocks": [
+					{
+						"name": "core/paragraph",
+						"attributes": { "content": "First slide" }
+					}
+				]
+			},
+			{
+				"name": "mosne-blocks/slide",
+				"innerBlocks": [
+					{
+						"name": "core/paragraph",
+						"attributes": { "content": "Second slide" }
+					}
+				]
+			}
+		]
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

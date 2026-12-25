@@ -1,0 +1,8 @@
+{
+	"private": true,
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build --config ../../webpack.config.js --blocks-manifest --experimental-modules",
+		"start": "wp-scripts start --config ../../webpack.config.js --blocks-manifest --experimental-modules"
+	}
+}

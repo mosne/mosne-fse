@@ -1,18 +1,23 @@
 {
-  "name": "mosne-fse",
-  "version": "1.0.0",
-  "description": "Mosne full site editing WordPress theme",
-  "author": "Mosne",
-  "license": "GPL-2.0-or-later",
-  "private": true,
-  "scripts": {
-    "start": "wp-scripts start",
-    "build": "wp-scripts build",
-    "lint:js": "wp-scripts lint-js",
-    "lint:css": "wp-scripts lint-style",
-    "packages-update": "wp-scripts packages-update"
-  },
-  "devDependencies": {
-    "@wordpress/scripts": "^30.0.0"
-  }
+	"name": "mosne-fse",
+	"private": true,
+	"description": "Shared build tools for the JavaScript in plugins/ and themes/.",
+	"license": "GPL-2.0-or-later",
+	"workspaces": [
+		"plugins/mosne-blocks",
+		"themes/mosne-fse"
+	],
+	"scripts": {
+		"build": "npm run build --workspaces --if-present",
+		"start": "node bin/blocks.mjs start",
+		"new-block": "node bin/blocks.mjs new"
+	},
+	"engines": {
+		"node": ">=24.15.0"
+	},
+	"devDependencies": {
+		"@wordpress/create-block": "5.4.1",
+		"@wordpress/create-block-interactive-template": "3.4.1",
+		"@wordpress/scripts": "38.0.1"
+	}
 }

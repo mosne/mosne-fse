@@ -1,19 +1,42 @@
-# Dependencies
-node_modules/
-
-# Logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# OS / editor
+# System and editors
 .DS_Store
-*.swp
 .idea/
 .vscode/
 
-# Sass cache
-.sass-cache/
+# WordPress runtime files
+/uploads/
+/upgrade/
+/upgrade-temp-backup/
+/cache/
+/languages/
+/backups/
+/ai1wm-backups/
+/advanced-cache.php
+/object-cache.php
+/db.php
+debug.log
+*.log
+
+# Dependencies
+node_modules/
+vendor/
+
+# Blocks compiled from src/
+/plugins/*/build/
+/themes/*/build/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.sql
+*.sql.gz
+*.mcpb
+.mcp-sid
+.claude/settings.local.json
+CLAUDE.local.md
 
 # impeccable-ignore-start
 # Ephemeral output, runtime state, and per-dev overrides.
