@@ -156,6 +156,8 @@
     }
   }
   &__button {
+    font-family: inherit;
+    font-size: var(--wp--preset--font-size--small);
     color: var(--wp--preset--color--contrast);
     background: var(--wp--preset--color--base);
     border: 0;

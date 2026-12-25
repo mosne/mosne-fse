@@ -1,3 +1,5 @@
 # Design specifications
 
-Nothing here yet. The new design rules of the Mosne theme will go in this folder once they are agreed. The starting point is [mosne-base](https://github.com/mosne/mosne-ai/blob/main/docs/design/mosne-base.md), in the mosne-ai scaffold.
+- [Sizes and spacing](sizes.md): font sizes, line heights and gaps of the current design.
+
+Other design rules of the Mosne theme will go in this folder once they are agreed. For reference, see [mosne-base](https://github.com/mosne/mosne-ai/blob/main/docs/design/mosne-base.md), in the mosne-ai scaffold.
