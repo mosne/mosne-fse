@@ -19,7 +19,8 @@ function goTo( index ) {
 
 	context.index = next;
 	track.scrollTo( {
-		left: track.children[ next ].offsetLeft - track.children[ 0 ].offsetLeft,
+		left:
+			track.children[ next ].offsetLeft - track.children[ 0 ].offsetLeft,
 	} );
 
 	// Prev and Next disappear at the ends: keep the keyboard in the gallery.

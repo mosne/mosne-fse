@@ -1,63 +1,44 @@
+import { getContext, getElement, store } from '@wordpress/interactivity';
+
+// Skips the works that the pointer only crosses.
+const HOVER_DELAY = 50;
+const timers = new WeakMap();
+
 /**
- * Selected Works — vanilla hover tooltip (replaces jQuery + hoverIntent).
+ * Moves the circle just above a work's strip and writes the work's name in it.
+ *
+ * @param {HTMLElement} link    The work's link.
+ * @param {Object}      context The block's context.
  */
-( function () {
-	const HOVER_DELAY = 50;
+function show( link, context ) {
+	const root = link.closest( '.selected-works' );
+	const radius =
+		root.querySelector( '.selected-works__tooltip' ).offsetWidth / 2;
+	const linkBox = link.getBoundingClientRect();
+	const rootBox = root.getBoundingClientRect();
+	const x = linkBox.left - rootBox.left + linkBox.width / 2 - radius;
+	const y = linkBox.top - rootBox.top - linkBox.height / 2 - radius;
 
-	/**
-	 * @param {HTMLElement} root
-	 */
-	function initSelectedWorks( root ) {
-		const tooltip = root.querySelector( '.selected-works__tooltip' );
-		const tooltipLabel = root.querySelector(
-			'.selected-works__tooltip-label'
-		);
-		const links = root.querySelectorAll( '.selected-works__link' );
+	context.label = link.getAttribute( 'aria-label' );
+	context.transform = `translate(${ x }px, ${ y }px)`;
+}
 
-		if ( ! tooltip || ! tooltipLabel || ! links.length ) {
-			return;
-		}
-
-		let enterTimer = null;
-
-		/**
-		 * @param {HTMLElement} link
-		 */
-		function showTooltip( link ) {
-			const label = link.querySelector( 'span' );
-			if ( ! label ) {
-				return;
-			}
-
-			const linkRect = link.getBoundingClientRect();
-			const rootRect = root.getBoundingClientRect();
-			const tooltipSize = tooltip.offsetWidth * 0.5;
-			const sizeLeft = tooltipSize - linkRect.width * 0.5;
-			const sizeTop = tooltipSize + linkRect.height * 0.5;
-			const x = linkRect.left - rootRect.left - sizeLeft;
-			const y = linkRect.top - rootRect.top - sizeTop;
-
-			tooltipLabel.innerHTML = label.innerHTML;
-			tooltip.style.transform = `translate(${ x }px, ${ y }px)`;
-		}
-
-		links.forEach( ( link ) => {
-			link.addEventListener( 'pointerenter', () => {
-				clearTimeout( enterTimer );
-				enterTimer = setTimeout( () => {
-					showTooltip( link );
-				}, HOVER_DELAY );
-			} );
-
-			link.addEventListener( 'pointerleave', () => {
-				clearTimeout( enterTimer );
-			} );
-		} );
-	}
-
-	document.addEventListener( 'DOMContentLoaded', () => {
-		document
-			.querySelectorAll( '.selected-works' )
-			.forEach( ( root ) => initSelectedWorks( root ) );
-	} );
-} )();
+store( 'mosne-fse/selected-works', {
+	actions: {
+		enter() {
+			const context = getContext();
+			const { ref } = getElement();
+			clearTimeout( timers.get( context ) );
+			timers.set(
+				context,
+				setTimeout( () => show( ref, context ), HOVER_DELAY )
+			);
+		},
+		leave() {
+			clearTimeout( timers.get( getContext() ) );
+		},
+		focus() {
+			show( getElement().ref, getContext() );
+		},
+	},
+} );

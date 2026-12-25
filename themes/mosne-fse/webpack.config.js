@@ -25,10 +25,6 @@ const scriptsConfig = {
 			process.cwd(),
 			'blocks/selected-works/index.js'
 		),
-		'blocks/selected-works/view': path.resolve(
-			process.cwd(),
-			'blocks/selected-works/view.js'
-		),
 		'blocks/custom-gallery/index': path.resolve(
 			process.cwd(),
 			'blocks/custom-gallery/index.js'
@@ -59,6 +55,10 @@ const scriptsConfig = {
 const modulesConfig = {
 	...modules,
 	entry: {
+		'blocks/selected-works/view': path.resolve(
+			process.cwd(),
+			'blocks/selected-works/view.js'
+		),
 		'blocks/custom-gallery/view': path.resolve(
 			process.cwd(),
 			'blocks/custom-gallery/view.js'

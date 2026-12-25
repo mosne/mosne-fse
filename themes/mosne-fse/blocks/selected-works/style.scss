@@ -17,6 +17,16 @@
       }
     }
 
+    // The same circle when moving through the works with the keyboard.
+    &:has(.selected-works__link:focus-visible) .selected-works__tooltip {
+      opacity: 1;
+    }
+
+    // Nothing to show before the first work.
+    .selected-works__tooltip:has(.selected-works__tooltip-label:empty) {
+      opacity: 0;
+    }
+
     &__tooltip {
       position: absolute;
       z-index: 10;
@@ -61,11 +71,6 @@
         flex: 1 1 var(--wp--preset--selected-work--width);
         position: relative;
       }
-    }
-
-    &__hover {
-      position: absolute;
-      display: none;
     }
 
     &__link {
@@ -147,8 +152,12 @@
         display: none;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      &__tooltip,
+      &__item {
+        transition: none;
+      }
+    }
   }
 }
-
-
-

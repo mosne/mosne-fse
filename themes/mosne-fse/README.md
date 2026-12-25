@@ -100,12 +100,12 @@ Each [`block.json`](blocks/selected-works/block.json) declares assets with WordP
 ```json
 {
   "style": "file:../../dist/blocks/selected-works/style-index.css",
-  "viewScript": "file:../../dist/blocks/selected-works/view.js"
+  "viewScriptModule": "file:../../dist/blocks/selected-works/view.js"
 }
 ```
 
 - `style` — editor + frontend CSS  
-- `viewScript` — frontend-only JS (loaded when the block is present)
+- `viewScriptModule` — frontend-only JS on the Interactivity API (loaded when the block is present)
 
 ACF render templates (`acf.renderTemplate`) stay next to `block.json` and are unchanged.
 
