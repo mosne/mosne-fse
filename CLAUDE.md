@@ -21,6 +21,7 @@ The `wp-content` folder of mosne.it, organised like the mosne-ai scaffold (https
 - Work is local only. Don't add an upload workflow, and never deploy to or change a live site, without explicit approval.
 - Existing pages and works store the names of the ACF blocks (`acf/*`), the ACF fields (`color`, `link`, `images`), the `works` post type and the `work-category` taxonomy. Don't rename or remove one before its content is converted.
 - There is one `node_modules`, at the root. Run npm only there. Plugins and themes with JavaScript are npm workspaces. Don't commit `node_modules/` or `build/`. The theme's `dist/` is committed for now: run `npm run build` before committing a change to its SCSS or JavaScript.
+- `npm run pull-live` copies the live site into the local one and replaces the local database. Read `docs/development/pull-live.md`, and ask before running it. It must never write to the live server.
 - Blocks must be accessible: follow the matching W3C ARIA pattern, and test with the keyboard and with reduced motion.
 - Never commit credentials, database dumps or `uploads/`.
 - Images come from the Media Library. In patterns and templates, leave image blocks empty.

@@ -10,7 +10,8 @@
 	"scripts": {
 		"build": "npm run build --workspaces --if-present",
 		"start": "node bin/blocks.mjs start",
-		"new-block": "node bin/blocks.mjs new"
+		"new-block": "node bin/blocks.mjs new",
+		"pull-live": "bash bin/pull-live.sh"
 	},
 	"engines": {
 		"node": ">=24.15.0"

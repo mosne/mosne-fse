@@ -18,4 +18,6 @@ The `wp-content` folder of [mosne.it](https://mosne.it), organised like the [mos
 2. With Node.js 24.15 or later, run `npm install` and `npm run build` in this folder.
 3. Install Advanced Custom Fields Pro, then activate the Mosne FSE theme.
 
+To work with the real content, [copy the live site](docs/development/pull-live.md) into the local one.
+
 Nothing in this repository uploads to a server.
