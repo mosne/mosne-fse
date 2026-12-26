@@ -70,6 +70,8 @@ function mosne_schema_organization(): array {
 function mosne_schema_work( WP_Post $work ): array {
 	$url    = get_permalink( $work );
 	$text   = trim( preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( strip_shortcodes( $work->post_content ) ), ENT_QUOTES, 'UTF-8' ) ) );
+	// The description written for Google in Yoast, else the text of the page.
+	$text   = get_post_meta( $work->ID, '_yoast_wpseo_metadesc', true ) ?: $text;
 	$images = function_exists( 'get_field' ) ? array_filter( (array) get_field( 'images', $work->ID ) ) : [];
 	$site   = function_exists( 'get_field' ) ? get_field( 'link', $work->ID ) : '';
 	$terms  = get_the_terms( $work, 'work-category' );
