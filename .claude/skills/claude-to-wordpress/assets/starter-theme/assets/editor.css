@@ -1,0 +1,22 @@
+/* Editor-only fixes, loaded by add_editor_style(). They never affect the site.
+   Gutenberg forces position:relative on every block, so layers the mockup takes
+   out of the flow fall back into it and columns collapse. Gate 5 checks this. */
+
+/* 1. Restore out-of-flow layers. Adapt the classes to the project. */
+/*
+.hero-photo,
+.hero-marker { position: absolute !important; }
+*/
+
+/* 2. There is no fixed header in the canvas: reduce the space heroes reserve. */
+/*
+.hero { min-height: 62vh !important; padding-block: 72px 52px !important; }
+*/
+
+/* 3. Site background; the canvas stays white otherwise. */
+/*
+.editor-styles-wrapper { background: #0A1124; }
+*/
+
+/* 4. Show every interactive variant so all of them can be edited. */
+.is-variant { display: block !important; }

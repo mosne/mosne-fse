@@ -1,0 +1,52 @@
+// Sizes that theme.json can't set: either they depend on the neighbouring
+// blocks, or a style saved in the Site Editor or on the block wins over it.
+$section-gap: clamp(2rem, 1.643rem + 1.79vw, 3rem); // 32 to 48px
+$subtitle-gap: clamp(1.5rem, 1.321rem + 0.89vw, 2rem); // 24 to 32px
+
+h2.wp-block-post-title,
+h3.wp-block-post-title {
+  line-height: 1.25;
+}
+
+p.has-x-large-font-size {
+  line-height: 1.1;
+}
+
+// The footer buttons carry the Medium size: match the other buttons.
+footer .wp-block-button__link {
+  font-size: var(--wp--preset--font-size--small) !important;
+}
+
+.wp-block-post-content {
+  // Subtitles, larger than the text. The Site Editor sets them to Medium.
+  h3:not([class*="font-size"]):not(.wp-block-post-title) {
+    font-size: clamp(1.125rem, 1.089rem + 0.18vw, 1.25rem); // 18 to 20px
+  }
+
+  // The line that opens a new section.
+  > hr:has(+ h2),
+  .wp-block-group > hr:not(:first-child):has(+ h2),
+  > .wp-block-group:has(> hr:first-child) {
+    margin-top: $section-gap !important;
+  }
+}
+
+// Articles: a title sits closer to its own text than to the text above.
+.single-post .wp-block-post-content {
+  > h2:not(:first-child) {
+    margin-top: $section-gap;
+  }
+
+  > h3 {
+    margin-top: $subtitle-gap;
+  }
+
+  > h2 + *,
+  > h3 + * {
+    margin-top: 0.75rem;
+  }
+
+  > h2 + h3 {
+    margin-top: 1rem;
+  }
+}

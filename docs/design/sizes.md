@@ -1,0 +1,21 @@
+# Sizes and spacing
+
+Agreed on 2026-12-25. The blocks, layouts, colours and shapes stay as designed; these are only the sizes. Values run from phone to desktop.
+
+| What | Size | Line height |
+| --- | --- | --- |
+| Page titles (`x-large`) | 27 to 40px | 1.1 |
+| Section titles, pills, blog titles (`large`) | 20 to 24px | 1.2, blog titles 1.25 |
+| Subtitles in articles (h3) | 18 to 20px | 1.3 |
+| Text, menu, site title (`medium`) | 16 to 18px | 1.65, site title 1.4 |
+| Buttons, small text (`small`) | 14 to 15px | 1.65 |
+
+| Space | Size |
+| --- | --- |
+| Between blocks | 18 to 24px |
+| Above the line that opens a section, above an article's section titles | 33 to 48px |
+| Above an article's subtitles | 25 to 32px |
+| Between a title and its text in an article | 12px |
+
+- Presets and line heights are in `theme.json`. What it can't set is in `assets/scss/blocks/_sizes.scss`.
+- Styles saved in the Site Editor win over `theme.json`: they set h1 to `x-large`, h2 to `large` and h3 to `medium`, so the larger heading sizes in `theme.json` never show.

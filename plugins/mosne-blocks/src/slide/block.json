@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mosne-blocks/slide",
+	"version": "0.1.0",
+	"title": "Slide",
+	"category": "design",
+	"icon": "cover-image",
+	"description": "One slide of a slider. It holds any blocks.",
+	"parent": [ "mosne-blocks/slider" ],
+	"textdomain": "mosne-blocks",
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"color": { "background": true, "text": true, "link": true },
+		"spacing": { "padding": true, "blockGap": true },
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true
+		},
+		"layout": { "allowEditing": false }
+	},
+	"editorScript": "file:./index.js"
+}

@@ -1,0 +1,58 @@
+/*
+Theme Name: My Theme
+Theme URI: https://example.com
+Author: —
+Description: Custom block theme. Replace the tokens below and paste the mockup CSS.
+Version: 1.0.0
+Requires at least: 6.6
+Requires PHP: 8.0
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: my-theme
+Tags: block-theme, full-site-editing, business, one-column
+*/
+
+:root{
+  /* Replace with the palette from the design plan, phase 1. */
+  --ink:#0A1124;
+  --accent:#1F4BFF;
+  --gray:#F5F6F9;
+  --graphite:#616A7D;
+  --line:#E5E7EE;
+  --white:#fff;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--white);color:var(--ink);
+  font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;position:relative}
+img{max-width:100%;height:auto;display:block} /* height:auto is required: otherwise the height attribute of image blocks beats aspect-ratio */
+h1,h2,h3{margin:0;font-weight:700;text-wrap:balance}
+p{margin:0}
+
+/* Gutenberg adds margin-block-start between siblings. theme.json resets it first
+   (blockGap: "0px"); this zero-specificity rule is the safety net. Never write
+   .wp-block-group > *, which would override your components' own margins. */
+:where(.wp-block-group)>:where(*),:where(.wp-block-buttons){margin-block:0}
+figure.wp-block-image{margin:0}
+
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:24px}
+
+/* The header floats over the first section, so heroes must reserve space with
+   padding-top. CSS does the flex: every group in the parts uses the "default" layout. */
+.site-header{position:fixed;inset:0 0 auto 0;z-index:30;padding-block:18px}
+.site-header-row{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.site-menu .wp-block-navigation-item__content{text-decoration:none}
+/* Without this, the core/navigation mobile panel opens white on white
+   (block CSS prints AFTER this sheet). */
+.wp-block-navigation.site-menu .wp-block-navigation__responsive-container.is-menu-open{
+  background-color:var(--ink)!important;color:var(--white)!important}
+.site-footer-top{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-block:40px}
+
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* Variants are shown by toggling a class, never by injecting content. */
+.is-variant{display:none}
+.is-variant.is-active{display:block}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
