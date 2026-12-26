@@ -1,0 +1,25 @@
+# SEO and visibility in AI answers
+
+Agreed on 2026-12-26, after a check of the live site and of the local copy.
+
+## In the theme
+
+- **Structured data:** `inc/schema.php` describes each work (`CreativeWork`) and, on the home and About pages, who Mosne is. It completes Yoast's data through the `wpseo_schema_graph` filter, and prints its own when Yoast is off, as on the local site. What is set in Yoast wins.
+- The team comes from the pages under About. The services, city and certification are written in `mosne_schema_organization()`: update them when they change on the site.
+- **Headings:** on the Works page, the works are h3 under their year. `archive-works.php` sets the level, because the card is also saved in the Site Editor.
+
+## In the content
+
+Content is in the database, not in Git, and `npm run pull-live` replaces it. These changes exist only on the local site until someone makes them on the live site too.
+
+| Page | Change | Local | Live |
+| --- | --- | --- | --- |
+| Home | The opening sentence is a level 1 heading: size Extra Large, weight Regular, line height 1.1 | Done | To do |
+| Home | "Accessibiliy" becomes "Accessibility", "Architecure" becomes "Architecture" | Done | To do |
+
+## Still open
+
+- Longer texts for the main works, and descriptions for works and articles.
+- Alternative texts: none of the 856 work images has one.
+- French paragraphs on English pages.
+- On the live site, in Yoast: media pages, the default sharing image and the tagline.

@@ -92,6 +92,10 @@ Editor styles use the same CSS via `add_editor_style( 'dist/style-index.css' )`.
 
 There is **no jQuery** dependency. Interactive blocks use the WordPress Interactivity API.
 
+### Structured data
+
+[`inc/schema.php`](inc/schema.php) tells search engines what each work is and who Mosne is. It completes Yoast SEO's data. See [docs/product/seo.md](../../docs/product/seo.md).
+
 ### Custom cursor
 
 The same as in mosne-base, in the [mosne-ai scaffold](https://github.com/mosne/mosne-ai/blob/main/docs/design/mosne-base.md#custom-cursor): a dot trails the mouse, grows over links and buttons, and inverts the colors under it. The normal cursor stays visible. It doesn't load for touch, reduced motion or forced colors.
