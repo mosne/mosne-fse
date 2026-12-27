@@ -1,0 +1,37 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mosne-blocks/modal",
+	"version": "0.1.0",
+	"title": "Modal",
+	"category": "design",
+	"icon": "external",
+	"description": "A colored button that opens its content in a window over the page.",
+	"keywords": [ "dialog", "popup", "window" ],
+	"textdomain": "mosne-blocks",
+	"attributes": {
+		"label": { "type": "string", "default": "", "role": "content" }
+	},
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"interactivity": true,
+		"color": { "background": true, "text": true },
+		"typography": { "fontSize": true },
+		"__experimentalBorder": { "radius": true }
+	},
+	"example": {
+		"attributes": { "label": "Art direction" },
+		"innerBlocks": [
+			{
+				"name": "core/paragraph",
+				"attributes": { "content": "What this service is about." }
+			}
+		]
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

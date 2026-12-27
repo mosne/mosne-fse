@@ -80,3 +80,15 @@ Such a block declares `viewScriptModule` in its `block.json`, and its `view.js` 
 - Keep the arrows or the dots on: some people can't swipe.
 - Colors follow the text color of the slider.
 - **Tested** in Safari, Firefox and on mobile. Not yet tested with a screen reader.
+
+## Modal
+
+`mosne-blocks/modal` is a colored button that opens its content in a window over the page. The home page uses it for the services in "What we do".
+
+- **Settings:** the text of the button, its colors, font size and corners. The window takes the same colors and corners. It holds any blocks: in the editor, they show under the button while the block is selected.
+- **Why our own block:** WordPress 7.2 has no modal block. A [`core/dialog` block](https://github.com/WordPress/gutenberg/pull/71618) is proposed in Gutenberg but not merged, checked in December 2026. Once WordPress has one, consider moving to it.
+- **No library.** The window is the browser's own `dialog` element, opened by the Interactivity API. The content is in the page from the start, so search engines can read it.
+- **Accessibility:** it follows the W3C's [modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/). The focus stays in the window. Escape, the close button and a click outside close it, and the focus goes back to the button.
+- The title of the window is a level 3 heading: place the block under a level 2 one.
+- `--mosne-modal-padding` and `--mosne-modal-icon-inset` let a theme change the space inside the button and beside its plus sign.
+- **Tested** in Brave, with the mouse and the keyboard. Not yet tested in Safari or Firefox, or with a screen reader.

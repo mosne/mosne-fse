@@ -1,6 +1,6 @@
 @media screen  and (min-width: 1024px) {
     .wp-block-cover {
-        p.has-x-large-font-size{
+        :is(p, h1).has-x-large-font-size{
             max-width: 1050px;
         }
     }

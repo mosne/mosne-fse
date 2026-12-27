@@ -30,7 +30,14 @@
       &.is-sticky{
         top:var(--wp--preset--archive-works--sticky-top);
         position: sticky;
+        // It isn't a heading, but it looks like the years beside it.
+        font-weight: 700;
+        line-height: 1.2;
       }
+    }
+    // The big 20 on the left says it on screen.
+    &__century{
+      @include sr-only();
     }
   }
 }

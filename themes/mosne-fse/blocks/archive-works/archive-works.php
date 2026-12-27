@@ -18,11 +18,21 @@ if ( ! empty( $block['anchor'] ) ) {
 }
 $previouse_year = '';
 $count          = 0;
+
+// The works are headings under their year. The card is a template part shared
+// with other pages, and its copy in the Site Editor would win over the file.
+$card_heading = static function ( $parsed_block ) {
+	if ( 'core/post-title' === $parsed_block['blockName'] ) {
+		$parsed_block['attrs']['level'] = 3;
+	}
+	return $parsed_block;
+};
+add_filter( 'render_block_data', $card_heading );
 ?>
 <div <?php echo $anchor; ?> <?php echo get_block_wrapper_attributes(); ?>>
 	<div class="mosne-archive-works">
 		<div class="mosne-archive-works__col">
-			<h2 aria-hidden="true" class="mosne-archive-works__year is-sticky"><span>20</span></h2>
+			<div aria-hidden="true" class="mosne-archive-works__year is-sticky"><span>20</span></div>
 		</div>
 		<div class="mosne-archive-works__col">
 			<?php
@@ -40,8 +50,8 @@ $count          = 0;
 				</section>
 			<?php endif; ?>
 			<section class="mosne-archive-works__section wp-block-query aligncenter is-style-stagger">
-				<h2 aria-label="<?php echo esc_html( $the_full_date ); ?>" class="mosne-archive-works__year">
-					<span aria-label="hidden"><?php echo esc_html( $the_date ); ?></span>
+				<h2 class="mosne-archive-works__year">
+					<span class="mosne-archive-works__century"><?php echo esc_html( substr( $the_full_date, 0, 2 ) ); ?></span><span><?php echo esc_html( $the_date ); ?></span>
 				</h2>
 				<ul class="is-flex-container columns-5 aligncenter wp-block-post-template is-layout-flow">
 					<?php endif; ?>
@@ -64,3 +74,4 @@ $count          = 0;
 		</div>
 	</div>
 </div>
+<?php remove_filter( 'render_block_data', $card_heading ); ?>

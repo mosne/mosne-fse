@@ -1,0 +1,123 @@
+// The window takes the colors and the corners of the button.
+.wp-block-mosne-blocks-modal {
+	--mosne-modal-padding: 1.25em 2.375em;
+	--mosne-modal-icon-inset: 1.25em;
+
+	box-sizing: border-box;
+
+	&__button {
+		position: relative;
+		display: flex;
+		box-sizing: border-box;
+		width: 100%;
+		height: 100%; // All of the block can be clicked.
+		align-items: center;
+		justify-content: center;
+		padding: var(--mosne-modal-padding);
+		border: 0;
+		border-radius: inherit;
+		background: none;
+		color: inherit;
+		font: inherit;
+		text-align: center;
+		cursor: pointer;
+
+		// A plus sign, to show that there is more to read.
+		&::after {
+			position: absolute;
+			inset-block-start: 50%;
+			inset-inline-end: var(--mosne-modal-icon-inset);
+			width: 0.6em;
+			height: 0.6em;
+			translate: 0 -50%;
+			background:
+				linear-gradient(currentcolor 0 0) center / 100% 2px no-repeat,
+				linear-gradient(currentcolor 0 0) center / 2px 100% no-repeat;
+			content: "";
+		}
+
+		&:hover {
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.25em;
+		}
+
+		&:focus-visible {
+			outline: 2px solid currentcolor;
+			outline-offset: -6px;
+		}
+	}
+
+	&__dialog {
+		box-sizing: border-box;
+		width: min(36rem, 100% - 2rem);
+		max-height: calc(100dvh - 2rem);
+		margin: auto;
+		padding: 0;
+		border: 0;
+		border-radius: inherit;
+		background-color: inherit;
+		color: inherit;
+		overflow: auto;
+		overscroll-behavior: contain;
+		text-align: start;
+
+		&::backdrop {
+			background-color: rgb(0 0 0 / 0.7);
+		}
+
+		@media (prefers-reduced-motion: no-preference) {
+			transition: opacity 0.2s ease, translate 0.2s ease;
+
+			&[open] {
+				@starting-style {
+					opacity: 0;
+					translate: 0 1rem;
+				}
+			}
+		}
+	}
+
+	&__dialog &__content {
+		position: relative;
+		padding: clamp(1.5rem, 5vw, 3rem);
+
+		> :last-child,
+		> :nth-last-child(2) {
+			margin-block-end: 0;
+		}
+	}
+
+	&__dialog &__title {
+		margin-block: 0 1.5rem;
+		padding-inline-end: 3rem; // Room for the close button.
+		color: inherit;
+	}
+
+	&__close {
+		position: absolute;
+		inset-block-start: clamp(0.75rem, 4vw, 2.25rem);
+		inset-inline-end: clamp(0.75rem, 4vw, 2.25rem);
+		width: 44px;
+		height: 44px;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background:
+			linear-gradient(currentcolor 0 0) center / 18px 2px no-repeat,
+			linear-gradient(currentcolor 0 0) center / 2px 18px no-repeat;
+		color: inherit;
+		rotate: 45deg;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 2px solid currentcolor;
+			outline-offset: 2px;
+		}
+	}
+}
+
+// The page behind doesn't scroll.
+:root:has(.wp-block-mosne-blocks-modal__dialog[open]) {
+	overflow: hidden;
+}
