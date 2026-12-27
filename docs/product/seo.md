@@ -17,6 +17,7 @@ Content is in the database, not in Git, and `npm run pull-live` replaces it. The
 | Home | The opening sentence is a level 1 heading: size Extra Large, weight Regular, line height 1.1 | Done | To do |
 | Home | "Accessibiliy" becomes "Accessibility", "Architecure" becomes "Architecture" | Done | To do |
 | Dance Claudio Dance | The link field becomes `https://www.typewolf.com/site-of-the-day/claudio-dance`: claudio.dance no longer exists | Done | To do |
+| Didier Delmas, Retard | The link field is emptied. The old addresses, `https://didierdelmas.com/` and `www.retard-magazine.com/`, now show gambling sites | Done | To do |
 | FARPO, Black & White (2026), SACI, Prismata, Be—beau, Francesca Noli, T293 (2023), Studio Matthews, Dance Claudio Dance, Armani Silos | New text, and a Yoast meta description | Done | To do |
 
 ## Still open

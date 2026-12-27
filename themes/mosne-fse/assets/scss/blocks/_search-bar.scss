@@ -73,6 +73,7 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
+
 		.wp-block-search__input {
 			transition: none;
 		}
@@ -80,6 +81,7 @@
 }
 
 @media print {
+
 	.wp-block-template-part.is-style-sticky-bottom {
 		display: none;
 	}
