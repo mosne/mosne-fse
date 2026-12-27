@@ -96,6 +96,16 @@ There is **no jQuery** dependency. Interactive blocks use the WordPress Interact
 
 [`inc/schema.php`](inc/schema.php) tells search engines what each work is and who Mosne is. It completes Yoast SEO's data. See [docs/product/seo.md](../../docs/product/seo.md).
 
+### Search bar
+
+A search button stays at the bottom right of the screen and opens into a field, as in the Ipsum theme. At the end of the page it rests on the footer.
+
+- Content: `patterns/hidden-search-bar.php`, through the `search-bar` template part. It uses the core Search block and its own JavaScript.
+- Place: [`inc/search-bar.php`](inc/search-bar.php) adds it after the footer of every template with block hooks, including templates saved in the Site Editor. There you can move or remove it.
+- Look: `assets/scss/blocks/_search-bar.scss`.
+
+WordPress caches the list of patterns until the theme's version changes. After adding a pattern, raise the version in `style.css`.
+
 ### Custom cursor
 
 The same as in mosne-base, in the [mosne-ai scaffold](https://github.com/mosne/mosne-ai/blob/main/docs/design/mosne-base.md#custom-cursor): a dot trails the mouse, grows over links and buttons, and inverts the colors under it. The normal cursor stays visible. It doesn't load for touch, reduced motion or forced colors.

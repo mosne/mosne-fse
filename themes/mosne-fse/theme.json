@@ -866,6 +866,11 @@
 			"area": "uncategorized",
 			"name": "post-meta",
 			"title": "Post Meta"
+		},
+		{
+			"area": "uncategorized",
+			"name": "search-bar",
+			"title": "Search bar"
 		}
 	]
 }
