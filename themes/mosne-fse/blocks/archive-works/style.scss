@@ -3,7 +3,7 @@
 
 .wp-block-acf-archive-works {
   --wp--preset--archive-works--sticky-top:10vh;
-  --wp--preset--archive-works--year--font-size: clamp(2rem, 4vw + 1rem, 3.25rem);
+  --wp--preset--archive-works--year--font-size: clamp(2rem, 10vw, 10rem);
   .wp-block-post-template{
     margin-left: 0;
     padding-left: 0;
@@ -25,14 +25,13 @@
     }
     &__year{
       font-size: var( --wp--preset--archive-works--year--font-size);
+      font-weight: 400;
+      line-height: 1.1;
       margin-bottom: var(--wp--preset--spacing--80);
       margin-top: 0;
       &.is-sticky{
         top:var(--wp--preset--archive-works--sticky-top);
         position: sticky;
-        // It isn't a heading, but it looks like the years beside it.
-        font-weight: 700;
-        line-height: 1.2;
       }
     }
     // The big 20 on the left says it on screen.
