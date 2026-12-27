@@ -18,7 +18,7 @@ Content is in the database, not in Git, and `npm run pull-live` replaces it. The
 | Home | "Accessibiliy" becomes "Accessibility", "Architecure" becomes "Architecture" | Done | To do |
 | Home | "In other words…" is shorter, and opens with a new first text that says who Mosne is, for agencies and studios first and clients second. French is marked with `lang="fr"`. New Yoast title and meta description | Done | To do |
 | Home | Each "What we do" block opens a short text in a window, in English and French, the French in italics. Needs the Mosne Blocks plugin, built and active | Done | To do |
-| About | "Since 1998" becomes "Paolo Tesei’s experience, since 1998", and "Opquast® Certification" becomes "Paolo’s Opquast® Certification" | Done | To do |
+| About | New texts for studios and agencies first, a "Working with agencies" section, 1998 and the Opquast certification credited to Paolo, spelling corrected, French marked with `lang="fr"`. New Yoast title and meta description | Done | To do |
 | Dance Claudio Dance | The link field becomes `https://www.typewolf.com/site-of-the-day/claudio-dance`: claudio.dance no longer exists | Done | To do |
 | Didier Delmas, Retard | The link field is emptied. The old addresses, `https://didierdelmas.com/` and `www.retard-magazine.com/`, now show gambling sites | Done | To do |
 | FARPO, Black & White (2026), SACI, Prismata, Be—beau, Francesca Noli, T293 (2023), Studio Matthews, Dance Claudio Dance, Armani Silos | New text, and a Yoast meta description | Done | To do |
