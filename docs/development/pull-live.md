@@ -30,3 +30,7 @@ It goes one way only. On the live server it reads the database and the uploads, 
 - **Personal data:** the copy and its backups contain users and comments. Never commit or share them.
 - **Site Editor:** its changes to templates are in the database, so they are copied too and override the theme's files.
 - **ACF Pro:** install it on the local site by hand, once. Without it, the `acf/*` blocks show nothing and the works don't exist. If you install it after a copy, open Settings > Permalinks once, or the works return "page not found".
+- **Unpublished local work:** a copy replaces the local texts and settings. Don't run it while local changes are not on the live site yet.
+- **Other plugins:** the local site has the live site's plugins, at the same versions, installed by hand and ignored by git. The ones for security, two-factor login, HTTPS, server cache, remote management and backups stay switched off here: they would lock the local site or act on accounts outside it. A copy keeps this choice.
+- **Cookie banner:** after a copy, disconnect the plugin's website scan on the local site, because the copy brings the live account's connection with it.
+- **Yoast:** after a copy, empty the local `yoast_indexable` table, or old titles and descriptions show.
