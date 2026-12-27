@@ -1,0 +1,16 @@
+// The Yoast FAQ block: its questions look like the subtitles of an article.
+.wp-block-yoast-faq-block {
+  .schema-faq-section + .schema-faq-section {
+    margin-top: clamp(1.5rem, 1.321rem + 0.89vw, 2rem); // 24 to 32px
+  }
+
+  .schema-faq-question {
+    display: block;
+    font-size: clamp(1.125rem, 1.089rem + 0.18vw, 1.25rem); // 18 to 20px
+    line-height: 1.25;
+  }
+
+  .schema-faq-answer {
+    margin-block: 0.75rem 0;
+  }
+}

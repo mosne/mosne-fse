@@ -6,6 +6,8 @@ Agreed on 2026-12-26, after a check of the live site and of the local copy.
 
 - **Structured data:** `inc/schema.php` describes each work (`CreativeWork`) and, on the home and About pages, who Mosne is. It completes Yoast's data through the `wpseo_schema_graph` filter, and prints its own when Yoast is off, as on the local site. What is set in Yoast wins.
 - The team comes from the pages under About. The services, city and certification are written in `mosne_schema_organization()`: update them when they change on the site.
+- **FAQs:** they use the Yoast FAQ block, which prints its own `FAQPage` data. Don't add ours. `_faq.scss` gives it the style of the articles. Google no longer shows FAQ results, but the data stays valid for other readers.
+- **Yoast on the local site:** version 29.1, as on the live site. Yoast doesn't refresh its index outside production, so after `npm run pull-live` empty the local `yoast_indexable` table, or old titles and descriptions show.
 - **Headings:** on the Works page, the works are h3 under their year. `archive-works.php` sets the level, because the card is also saved in the Site Editor.
 
 ## In the content
@@ -18,6 +20,7 @@ Content is in the database, not in Git, and `npm run pull-live` replaces it. The
 | Home | "Accessibiliy" becomes "Accessibility", "Architecure" becomes "Architecture" | Done | To do |
 | Home | "In other words…" is shorter, and opens with a new first text that says who Mosne is, for agencies and studios first and clients second. French is marked with `lang="fr"`. New Yoast title and meta description | Done | To do |
 | Home and About | Five fewer mentions of "WordPress" in the texts, repeated last, after the other changes of both pages | Done | To do |
+| Blog: Mosne Text to Speech Block | New text, title, excerpt, Yoast title and meta description, corrected button links, and a Yoast FAQ. Same address | Done | To do |
 | Home | Each "What we do" block opens a short text in a window, in English and French, the French in italics. Needs the Mosne Blocks plugin, built and active | Done | To do |
 | About | New texts for studios and agencies first, a "Seven years at Be API" section, a "Working with agencies" section with a linked list of agencies, service titles "Web design", "Web development", "WordPress training" and "Website maintenance", first title "Mosne, since 1998", the Opquast certification credited to Paolo, spelling corrected, French marked with `lang="fr"`. New Yoast title and meta description | Done | To do |
 | Dance Claudio Dance | The link field becomes `https://www.typewolf.com/site-of-the-day/claudio-dance`: claudio.dance no longer exists | Done | To do |
