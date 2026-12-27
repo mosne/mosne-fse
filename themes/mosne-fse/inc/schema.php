@@ -27,13 +27,13 @@ function mosne_schema_organization(): array {
 
 	return array_filter(
 		[
-			'description'   => 'Mosne creates custom digital experiences by combining art direction, UX design, graphic design, and web development.',
-			'address'       => [
+			'description' => 'Mosne is the WordPress partner of design studios and agencies, based in Paris. It also designs and develops complete websites for artists, cultural institutions and companies.',
+			'address'     => [
 				'@type'           => 'PostalAddress',
 				'addressLocality' => 'Paris',
 				'addressCountry'  => 'FR',
 			],
-			'knowsAbout'    => [
+			'knowsAbout'  => [
 				'WordPress',
 				'Web development',
 				'E-commerce',
@@ -45,16 +45,19 @@ function mosne_schema_organization(): array {
 				'Eco-design of digital services',
 				'WordPress training',
 			],
-			'hasCredential' => [
-				'@type' => 'EducationalOccupationalCredential',
-				'name'  => 'Opquast® Certification',
-			],
-			'member'        => array_map(
-				static fn( $page ) => [
-					'@type' => 'Person',
-					'name'  => wp_strip_all_tags( get_the_title( $page ) ),
-					'url'   => get_permalink( $page ),
-				],
+			'member'      => array_map(
+				static fn( $page ) => array_filter(
+					[
+						'@type'         => 'Person',
+						'name'          => wp_strip_all_tags( get_the_title( $page ) ),
+						'url'           => get_permalink( $page ),
+						// The certification is Paolo's own, not the team's.
+						'hasCredential' => 'paolo-tesei' === $page->post_name ? [
+							'@type' => 'EducationalOccupationalCredential',
+							'name'  => 'Opquast® Certification',
+						] : null,
+					]
+				),
 				$members
 			),
 		]
