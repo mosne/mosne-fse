@@ -14,4 +14,11 @@
       }
     }
   }
+
+  // The outlined style has no hover or focus state of its own: fill it.
+  &.is-style-outline .wp-block-button__link:is(:hover, :focus-visible) {
+    background-color: var(--wp--preset--color--contrast);
+    border-color: var(--wp--preset--color--contrast);
+    color: var(--wp--preset--color--base);
+  }
 }
