@@ -132,10 +132,6 @@ Each [`block.json`](blocks/selected-works/block.json) declares assets with WordP
 
 ACF render templates (`acf.renderTemplate`) stay next to `block.json` and are unchanged.
 
-### Services on the home page
-
-Each "What we do" block is a Details block with the Pill style, inside a Bento group: a colored pill that opens on its text, without JavaScript. Look: `assets/scss/blocks/_details.scss`.
-
 ## Adding a new ACF block
 
 1. Create `blocks/my-block/` with `block.json`, render PHP, `style.scss`, and `index.js` (`import './style.scss';`).

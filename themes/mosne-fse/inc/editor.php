@@ -28,15 +28,6 @@ function register_custom_block_styles(): void {
 			'label' => __( 'Bento', 'mosne' ),
 		]
 	);
-
-	// Details block.
-	register_block_style(
-		'core/details',
-		[
-			'name'  => 'pill',
-			'label' => __( 'Pill', 'mosne' ),
-		]
-	);
 }
 
 add_action( 'init', 'register_custom_block_styles' );
