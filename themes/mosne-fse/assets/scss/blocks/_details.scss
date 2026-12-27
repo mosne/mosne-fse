@@ -1,0 +1,76 @@
+@use "../_config/variables" as *;
+@use "../_mixins/mixins" as *;
+
+// Pill: a Details block that looks like a colored pill, and opens on its text.
+// Made for the cells of a Bento group.
+.wp-block-details.is-style-pill {
+	--pill-padding-block: 1.25em;
+	--pill-padding-inline: 2.375em;
+
+	box-sizing: border-box;
+	overflow: hidden;
+	border-radius: 48px;
+
+	&:has(> summary:focus-visible) {
+		outline: 2px solid var(--wp--preset--color--primary);
+		outline-offset: 3px;
+	}
+
+	> summary {
+		display: flex;
+		box-sizing: border-box;
+		// Fills the pill, so that all of it can be clicked.
+		height: 100%;
+		align-items: center;
+		justify-content: center;
+		padding: var(--pill-padding-block) var(--pill-padding-inline);
+		list-style: none;
+		text-align: center;
+		cursor: pointer;
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+
+		&:hover {
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.25em;
+		}
+
+		&:focus-visible {
+			outline: none; // Shown around the whole pill instead.
+		}
+	}
+
+	&[open] > summary {
+		height: auto;
+		padding-block-end: 0;
+	}
+
+	> :not(summary) {
+		margin-block: 1rem 0;
+		padding-inline: clamp(1.25rem, 3vw, 2.5rem);
+	}
+
+	> :last-child:not(summary) {
+		padding-block-end: 2rem;
+	}
+
+	@include breakpoints(xlarge, max) {
+		--pill-padding-inline: 1.25em;
+	}
+}
+
+// On phones the pills are too narrow for a text: an open one takes the row, and
+// the next pill moves up to fill the gap.
+@include breakpoints(medium, max) {
+
+	.wp-block-group.is-style-bento:has(> .is-style-pill) {
+		grid-auto-flow: row dense;
+
+		> .is-style-pill[open] {
+			grid-column: 1 / -1 !important; // _group.scss sets the columns as important.
+		}
+	}
+}
