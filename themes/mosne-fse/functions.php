@@ -11,3 +11,4 @@ require_once __DIR__ . '/inc/helpers.php';
 require_once __DIR__ . '/inc/schema.php';
 require_once __DIR__ . '/inc/search.php';
 require_once __DIR__ . '/inc/search-bar.php';
+require_once __DIR__ . '/inc/call-to-action.php';
