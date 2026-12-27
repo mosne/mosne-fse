@@ -32,6 +32,17 @@
 			display: none;
 		}
 
+		// The arrow of a Details block, which a flex summary doesn't show.
+		&::before {
+			flex-shrink: 0;
+			width: 0.5em;
+			height: 0.6em;
+			margin-inline-end: 0.5em;
+			background-color: currentcolor;
+			clip-path: polygon(0 0, 100% 50%, 0 100%);
+			content: "";
+		}
+
 		&:hover {
 			text-decoration: underline;
 			text-decoration-thickness: 1px;
@@ -46,6 +57,10 @@
 	&[open] > summary {
 		height: auto;
 		padding-block-end: 0;
+
+		&::before {
+			transform: rotate(90deg);
+		}
 	}
 
 	> :not(summary) {
