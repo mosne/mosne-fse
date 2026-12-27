@@ -17,6 +17,7 @@ Content is in the database, not in Git, and `npm run pull-live` replaces it. The
 | Home | The opening sentence is a level 1 heading: size Extra Large, weight Regular, line height 1.1 | Done | To do |
 | Home | "Accessibiliy" becomes "Accessibility", "Architecure" becomes "Architecture" | Done | To do |
 | Home | "In other words…" is shorter, and opens with a new first text that says who Mosne is, for agencies and studios first and clients second. French is marked with `lang="fr"`. New Yoast title and meta description | Done | To do |
+| Home and About | Five fewer mentions of "WordPress" in the texts, repeated last, after the other changes of both pages | Done | To do |
 | Home | Each "What we do" block opens a short text in a window, in English and French, the French in italics. Needs the Mosne Blocks plugin, built and active | Done | To do |
 | About | New texts for studios and agencies first, a "Seven years at Be API" section, a "Working with agencies" section with a linked list of agencies, service titles "Web design", "Web development", "WordPress training" and "Website maintenance", first title "Mosne, since 1998", the Opquast certification credited to Paolo, spelling corrected, French marked with `lang="fr"`. New Yoast title and meta description | Done | To do |
 | Dance Claudio Dance | The link field becomes `https://www.typewolf.com/site-of-the-day/claudio-dance`: claudio.dance no longer exists | Done | To do |
