@@ -31,6 +31,14 @@ footer .wp-block-button__link {
   }
 }
 
+// Home page: section titles in regular weight, larger than on the other pages.
+// "Freelance team" is a synced pattern that About uses too, so the style can't
+// be saved on the blocks.
+.home .wp-block-post-content h2.wp-block-heading {
+  font-size: clamp(1.25rem, 1.05rem + 1vw, 1.8rem) !important; // 20.7px on a phone to 28.8px
+  font-weight: 400;
+}
+
 // Articles: a title sits closer to its own text than to the text above.
 .single-post .wp-block-post-content {
   > h2:not(:first-child) {

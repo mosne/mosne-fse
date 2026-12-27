@@ -19,3 +19,5 @@ Agreed on 2026-12-25. The blocks, layouts, colours and shapes stay as designed; 
 
 - Presets and line heights are in `theme.json`. What it can't set is in `assets/scss/blocks/_sizes.scss`.
 - Styles saved in the Site Editor win over `theme.json`: they set h1 to `x-large`, h2 to `large` and h3 to `medium`, so the larger heading sizes in `theme.json` never show.
+- On the home page, the h2 titles are regular and go from 20.7px on a phone to 28.8px, as on the live site (`_sizes.scss`). The other pages keep bold titles.
+- The years on the works archive are regular and very large: `clamp(2rem, 10vw, 10rem)`, their original size.
