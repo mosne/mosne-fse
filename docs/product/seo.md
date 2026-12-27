@@ -19,10 +19,12 @@ Content is in the database, not in Git, and `npm run pull-live` replaces it. The
 | Dance Claudio Dance | The link field becomes `https://www.typewolf.com/site-of-the-day/claudio-dance`: claudio.dance no longer exists | Done | To do |
 | Didier Delmas, Retard | The link field is emptied. The old addresses, `https://didierdelmas.com/` and `www.retard-magazine.com/`, now show gambling sites | Done | To do |
 | FARPO, Black & White (2026), SACI, Prismata, Be—beau, Francesca Noli, T293 (2023), Studio Matthews, Dance Claudio Dance, Armani Silos | New text, and a Yoast meta description | Done | To do |
+| The other 150 works | New English text, credits kept and links to the partners updated, and a Yoast meta description | Done | To do |
 
 ## Still open
 
-- Descriptions for the articles and the other works.
+- Descriptions for the articles.
+- About 30 works link to a client website that no longer answers, is for sale or is parked.
 - Alternative texts: none of the 856 work images has one.
 - French paragraphs on English pages.
 - On the live site, in Yoast: media pages, the default sharing image and the tagline.
