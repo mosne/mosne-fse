@@ -23,7 +23,7 @@ The new version of the site went live on mosne.it on 2026-12-29. There is no sta
 
 A template or template part changed in the Site Editor is saved in the database, and WordPress then ignores the theme's file. Publishing the file alone changes nothing on the page. Update both, and save the old copy first.
 
-On the live site this applies at least to the footer, the search results and the blog's category pages (`archive.html`). The footer's link to the page for studios and agencies is only in the saved copy, not in `parts/footer.html`.
+On the live site this applies at least to the footer, the search results and the blog's category pages (`archive.html`). The small links at the bottom of the footer are a navigation menu, "Footer navigation". Menus are in the database too, so change them in the Site Editor.
 
 ## Texts and Yoast fields
 
