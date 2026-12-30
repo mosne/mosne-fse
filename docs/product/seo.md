@@ -30,6 +30,7 @@ Content is in the database, not in Git, and `npm run pull-live` replaces it. The
 | Didier Delmas, Retard | The link field is emptied. The old addresses, `https://didierdelmas.com/` and `www.retard-magazine.com/`, now show gambling sites | Done | To do |
 | FARPO, Black & White (2026), SACI, Prismata, Be—beau, Francesca Noli, T293 (2023), Studio Matthews, Dance Claudio Dance, Armani Silos | New text, and a Yoast meta description | Done | To do |
 | The other 150 works | New English text, credits kept and links to the partners updated, and a Yoast meta description | Done | To do |
+- **Categories** (blog and works): the Description field of each category holds the English text, then the French one. The French paragraph has the class `has-secondary-color has-text-color` and its text sits in `<bdo dir="ltr" lang="fr">`. `_term-description.scss` puts the two paragraphs side by side from 782px. Both languages take the same number of lines on desktop. The Google title and description are in Yoast, in English.
 
 ## Still open
 
