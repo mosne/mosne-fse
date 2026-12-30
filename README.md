@@ -20,4 +20,4 @@ The `wp-content` folder of [mosne.it](https://mosne.it), organised like the [mos
 
 To work with the real content, [copy the live site](docs/development/pull-live.md) into the local one.
 
-Nothing in this repository uploads to a server.
+Nothing in this repository uploads to a server. To change mosne.it, follow [Publish on the live site](docs/development/publishing.md).
