@@ -50,6 +50,15 @@ Its blocks with JavaScript use the Interactivity API:
 | `acf/custom-gallery`, the images of a work | `mosne-fse/custom-gallery` |
 | `acf/selected-works`, the colored strips on the home page | `mosne-fse/selected-works` |
 
+The strips of `acf/selected-works` sit on a grid, so that the dark gaps between the categories follow a regular rhythm:
+
+| Width | Columns | Works shown for each category | Rows |
+| --- | --- | --- | --- |
+| Below 782px | 11 | The first 5 | 3 |
+| From 782px | 19 | The first 6 | 2 |
+
+The works of a category follow the order set in the block, and the others stay on the category's page. The number of works is in `selected-works.php` and the number of columns in `style.scss`: they go together. The rows are full with six categories, of which only the last one, Eco, has fewer than five works (three). When the categories or Eco's works change, count the cells again: the works shown plus one gap between two categories must fill whole rows.
+
 Such a block declares `viewScriptModule` in its `block.json`, and its `view.js` goes in `modulesConfig` in the theme's `webpack.config.js`. WordPress only fills in the directives when the block's HTML is well formed: a stray closing tag leaves them all unprocessed.
 
 ## Rules
