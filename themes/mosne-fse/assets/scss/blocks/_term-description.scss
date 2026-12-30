@@ -1,0 +1,9 @@
+// Description of a category: English on the left, French on the right, with the same gaps as the Contact page.
+.wp-block-term-description {
+	display: grid;
+	gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--80);
+
+	@media (min-width: 782px) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
