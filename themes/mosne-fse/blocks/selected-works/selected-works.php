@@ -16,7 +16,9 @@ $anchor = '';
 if ( ! empty( $block['anchor'] ) ) {
 	$anchor = 'id="' . esc_attr( $block['anchor'] ) . '" ';
 }
-$max_items = 5;
+// Works shown for each category. The columns in style.scss go with these numbers.
+$max_items         = 5;
+$max_items_desktop = 6;
 ?>
 <div <?php echo $anchor; ?> <?php echo get_block_wrapper_attributes(); ?>>
 	<section
@@ -39,7 +41,14 @@ $max_items = 5;
 						</p>
 					</li>
 					<?php foreach ( $selected_works as $selected_work ) : ?>
-						<?php $visibility_class = $counter >= $max_items ? ' selected-works__item-nope' : ''; ?>
+						<?php
+						$visibility_class = '';
+						if ( $counter >= $max_items_desktop ) {
+							$visibility_class = ' selected-works__item-nope';
+						} elseif ( $counter >= $max_items ) {
+							$visibility_class = ' selected-works__item-desktop';
+						}
+						?>
 						<li class="selected-works__item <?php echo esc_attr( $color_class ); echo esc_attr( $visibility_class); ?>">
 							<a href="<?php echo esc_url( get_permalink( $selected_work) ); ?>"
 							   class="selected-works__link"

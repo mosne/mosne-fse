@@ -4,7 +4,9 @@
 .wp-block-acf-selected-works {
 
   .selected-works {
-    --wp--preset--selected-work--width: 8vw;
+    // Up to five works and one gap for each category: with 11 columns, the gaps
+    // move by one column from one row to the next.
+    --wp--preset--selected-work--columns: 11;
     --wp--preset--selected-work--height: 52px;
     --wp--preset--selected-work-tooltip--size: 120px;
     --wp--preset--selected-work-tooltip--font-size: var(--wp--preset--font-size--small);
@@ -57,18 +59,16 @@
     }
 
     &__row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-start;
-      align-items: flex-start;
+      display: grid;
+      grid-template-columns: repeat(var(--wp--preset--selected-work--columns), minmax(0, 1fr));
       list-style: none;
       margin: 0;
       padding: 0;
+      position: relative;
       border-radius: 3em;
       overflow: hidden;
 
       li {
-        flex: 1 1 var(--wp--preset--selected-work--width);
         position: relative;
       }
     }
@@ -91,9 +91,9 @@
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='35' height='57' fill='none' viewBox='0 0 35 57'%3E%3Cpath fill='%23303134' d='M0 29h17v28H0zM17 0h18v29H17z'/%3E%3C/svg%3E");
       }
 
-      &:last-child {
-        flex-grow: 1;
-        flex-shrink: 1;
+      // The other works of the category are on its own page.
+      &-nope {
+        display: none;
       }
     }
 
@@ -101,8 +101,10 @@
       display: block;
       height: var(--wp--preset--selected-work--height);
 
+      // No gap before the first category, only its name.
       &:first-child {
-        flex: none;
+        position: absolute;
+        left: 0;
         width: 0;
       }
     }
@@ -127,7 +129,8 @@
 
     // destop
     @include breakpoints(medium) {
-      --wp--preset--selected-work--width: 36px;
+      // Up to six works for each category, in two rows, with a gap every seven columns.
+      --wp--preset--selected-work--columns: 19;
       --wp--preset--selected-work--height: 130px;
       --wp--preset--selected-work-tooltip--size: 275px;
       --wp--preset--selected-work-tooltip--font-size: var(--wp--preset--font-size--medium);
@@ -143,8 +146,8 @@
     @include breakpoints(medium,max) {
       &__item {
         pointer-events: none;
-       
-        &-nope {
+
+        &-desktop {
           display: none;
         }
       }
