@@ -7,7 +7,7 @@ WordPress.org-style metadata lives in [`readme.txt`](readme.txt). This file is f
 ## Requirements
 
 - WordPress 7.0+
-- PHP 7.4+ (theme header / tooling; prefer current supported PHP)
+- PHP 8.1+
 - [Node.js LTS](https://nodejs.org/) and npm (to compile assets)
 - [Advanced Custom Fields](https://www.advancedcustomfields.com/) (blocks are `acf/*`)
 
@@ -73,7 +73,7 @@ Other scripts:
 | `npm run lint:js -w themes/mosne-fse` | ESLint via `@wordpress/scripts` |
 | `npm run lint:css -w themes/mosne-fse` | Stylelint via `@wordpress/scripts` |
 
-After changing SCSS or JS, run `npm run build` (or keep `npm start` running) before reviewing the site. Deploy the theme with `dist/` included so production does not need Node.
+After changing SCSS or JS, run `npm run build` (or keep `npm start` running) before reviewing the site. Publish the theme with `dist/` included so production does not need Node: see [Publish on the live site](../../docs/development/publishing.md).
 
 ### CSS output names
 
@@ -106,6 +106,24 @@ A search button stays at the bottom right of the screen and opens into a field, 
 - Results: [`inc/search.php`](inc/search.php) adds the categories of the works to the WordPress search, which only looks at titles and texts.
 
 WordPress caches the list of patterns until the theme's version changes. After adding a pattern, raise the version in `style.css`.
+
+### Category pages
+
+- **Blog:** `templates/archive.html` lists the posts like the Blog page, with the same card. Tags, authors and dates use it too.
+- **Works:** `templates/taxonomy.html` shows the works as circles.
+- **Description:** both show the category's Description field under the title, English on the left and French on the right from 782px. Look: `assets/scss/blocks/_term-description.scss`. How to write the texts: [docs/product/seo.md](../../docs/product/seo.md#in-the-content).
+
+### Call to action
+
+[`inc/call-to-action.php`](inc/call-to-action.php) hides a section when its only button opens the current page, such as "Tell us about your project" on the contact page. A section with several buttons always stays: on a team member's page, the team list also links to that same page.
+
+### Cookie banner
+
+The banner comes from the Complianz plugin. `assets/scss/blocks/_cookie-banner.scss` makes it slide in with `transform`, because the plugin's own movement counts as a layout shift and lowers the speed score. It doesn't slide with reduced motion.
+
+### Gallery buttons
+
+From 992px, the previous and next buttons of `acf/custom-gallery` sit outside the images when there is room, and over them when there isn't, so the page never scrolls sideways.
 
 ### Custom cursor
 

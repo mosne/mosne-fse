@@ -14,4 +14,4 @@ These rules are already in use. Add a file here for each site or feature that ne
 
 ## Deployment
 
-There is none: this repository uploads nothing. Work is local only until a staging site is agreed.
+There is no automatic deployment: this repository uploads nothing, and there is no staging site. Changes go to the live site by hand, after approval: see [Publish on the live site](../development/publishing.md).
