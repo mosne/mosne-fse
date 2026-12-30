@@ -33,6 +33,7 @@
 
   &__rel {
     position: relative;
+    container-type: inline-size;
   }
 
   &__scrollbar {
@@ -107,18 +108,21 @@
     }
   }
 
+  // Outside the images when there is room, but never outside the window.
+  $shift: min(150%, calc((100vw - 100cqw) / 2 - 12px));
+
   &__next {
     position: absolute;
     right: 0;
     @media (min-width: 992px) {
-      transform: translate3d(150%, -100%, 0);
+      transform: translate3d(#{$shift}, -100%, 0);
     }
   }
   &__prev {
     position: absolute;
     left: 0;
     @media (min-width: 992px) {
-      transform: translate3d(-150%, -100%, 0);
+      transform: translate3d(calc(-1 * #{$shift}), -100%, 0);
     }
   }
 

@@ -1,0 +1,24 @@
+@use '../_mixins/mixins' as *;
+
+// Cookie banner (Complianz): it slides in from the same place, in the same time.
+// The plugin moves `bottom`, which counts as a layout shift at every frame.
+// Moving it with `transform` doesn't.
+#cmplz-cookiebanner-container .cmplz-cookiebanner.cmplz-cookiebanner {
+	bottom: 0;
+	animation: mosne-cookie-banner-in 1s forwards;
+
+	@include reduced-motion {
+		animation: none;
+	}
+}
+
+@keyframes mosne-cookie-banner-in {
+
+	from {
+		transform: translateY(50vh);
+	}
+
+	to {
+		transform: none;
+	}
+}
