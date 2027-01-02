@@ -325,6 +325,12 @@
 					"name": "2X Large",
 					"size": "2.75rem",
 					"slug": "xx-large"
+				},
+				{
+					"fluid": false,
+					"name": "Huge",
+					"size": "clamp(2.25rem, 5vw, 5rem)",
+					"slug": "huge"
 				}
 			]
 		},

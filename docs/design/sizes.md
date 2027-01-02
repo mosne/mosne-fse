@@ -4,6 +4,7 @@ Agreed on 2026-12-25. The blocks, layouts, colours and shapes stay as designed; 
 
 | What | Size | Line height |
 | --- | --- | --- |
+| Step numbers of "Our process" on the About page (`huge`) | 36 to 80px | 1.1 |
 | Page titles (`x-large`) | 27 to 40px | 1.1 |
 | Section titles, pills from 782px, blog titles (`large`) | 20 to 24px | 1.2, blog titles 1.25 |
 | Subtitles in articles (h3) | 18 to 20px | 1.3 |
@@ -20,5 +21,6 @@ Agreed on 2026-12-25. The blocks, layouts, colours and shapes stay as designed; 
 
 - Presets and line heights are in `theme.json`. What it can't set is in `assets/scss/blocks/_sizes.scss`.
 - Styles saved in the Site Editor win over `theme.json`: they set h1 to `x-large`, h2 to `large` and h3 to `medium`, so the larger heading sizes in `theme.json` never show.
+- The step buttons of "Our process" take the size of the pills on phones below 1024px already, because their columns are narrow (`assets/scss/blocks/_modal.scss`).
 - On the home page, the h2 titles are regular and go from 20.7px on a phone to 28.8px, as on the live site (`_sizes.scss`). The other pages keep bold titles.
 - The years on the works archive are regular and very large: `clamp(2rem, 10vw, 10rem)`, their original size.
