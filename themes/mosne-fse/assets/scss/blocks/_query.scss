@@ -49,3 +49,34 @@
     }
   }
 }
+
+// The Blog page: the post titles start where the page title starts, at the left
+// edge of the content width. The date fills the space before them.
+.mosne-post-list .wp-block-columns {
+	--mosne-post-list-start: calc((100% - min(100%, var(--wp--style--global--content-size))) / 2);
+
+	// Date above the title until there is room for it on the left. Below 782px,
+	// WordPress stacks the columns itself.
+	@media (782px <= width < 1100px) {
+		flex-wrap: wrap !important;
+		padding-inline-start: var(--mosne-post-list-start);
+
+		> .wp-block-column {
+			flex-basis: 100% !important;
+		}
+	}
+
+	@media (width >= 1100px) {
+		gap: 0;
+
+		> .wp-block-column:first-child {
+			flex: 0 0 var(--mosne-post-list-start) !important;
+			box-sizing: border-box;
+			padding-inline-end: 1rem;
+		}
+
+		> .wp-block-column:last-child {
+			flex: 1 1 0 !important;
+		}
+	}
+}
