@@ -1,6 +1,6 @@
 // Two columns in the wide width: the second one starts at the left edge of the
 // content width, in line with the page title. The first one fills the space
-// before it: the dates on the Blog page, the circles on the Contact page.
+// before it: the dates on the Blog page, the circles on About and Contact.
 .mosne-post-list .wp-block-columns,
 .wp-block-columns.mosne-title-columns {
 	--mosne-columns-start: calc((100% - min(100%, var(--wp--style--global--content-size))) / 2);
