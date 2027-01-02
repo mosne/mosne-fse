@@ -1,0 +1,30 @@
+// Quotes: a strip of the checks that the selected works of the home page show
+// on hover, along the right side, away from the text.
+// The color comes from theme.json, and can be changed on each quote.
+.wp-block-quote {
+  --mosne-quote-checks: 15px; // One pair of squares across, three pairs on larger screens.
+
+  position: relative;
+  overflow: hidden; // The strip follows the rounded corners.
+
+  &::after {
+    position: absolute;
+    width: var(--mosne-quote-checks);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='35' height='57' fill='none' viewBox='0 0 35 57'%3E%3Cpath fill='%23303134' d='M0 29h17v28H0zM17 0h18v29H17z'/%3E%3C/svg%3E") 0 0 / 15px 24px;
+    content: "";
+    inset-block: 0;
+    inset-inline-end: 0;
+    pointer-events: none;
+  }
+
+  @media (min-width: 782px) {
+    --mosne-quote-checks: 45px;
+  }
+
+  // Keep the text off the strip.
+  padding-inline-end: calc(var(--wp--preset--spacing--50) + var(--mosne-quote-checks)) !important;
+
+  a {
+    color: inherit;
+  }
+}
