@@ -2,7 +2,7 @@
 @use '../../assets/scss/_mixins/mixins' as *;
 
 .wp-block-acf-archive-works {
-  --wp--preset--archive-works--sticky-top:10vh;
+  --wp--preset--archive-works--sticky-top: var(--mosne-below-header);
   --wp--preset--archive-works--year--font-size: clamp(2rem, 10vw, 10rem);
   .wp-block-post-template{
     margin-left: 0;
@@ -13,7 +13,7 @@
     margin: 0;
   }
   .mosne-archive-works{
-    margin-top: var(--wp--preset--archive-works--sticky-top);
+    margin-top: 10vh;
     display: grid;
     grid-template-columns: auto auto;
     &__section{

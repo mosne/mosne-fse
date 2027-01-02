@@ -1,0 +1,58 @@
+// The header stays at the top of the page, over a blurred background.
+:root {
+	--mosne-header-top: var(--wp-admin--admin-bar--height, 0px);
+
+	// The 48px logo and the space above and below it.
+	--mosne-header-height: calc(48px + 2 * var(--wp--preset--spacing--40));
+
+	// Where other sticky elements stop, a little below the header.
+	--mosne-below-header: calc(var(--mosne-header-top) + var(--mosne-header-height) + 1rem);
+}
+
+// Links inside a page, and elements reached with the keyboard, stop below the
+// header. Not with scroll-padding on html: the page would jump when the menu,
+// in the header, takes the focus.
+:where(main, footer, main [id], :is(main, footer) :is(a, button, input, select, textarea, summary, [tabindex])) {
+	scroll-margin-block-start: var(--mosne-below-header);
+}
+
+.wp-site-blocks > header.wp-block-template-part {
+	position: sticky;
+	top: var(--mosne-header-top);
+	z-index: 20; // Above the search at the bottom.
+
+	// The space above the logo belongs to the header, so it stays there when
+	// the page scrolls.
+	margin-block-start: calc(-1 * var(--wp--preset--spacing--40));
+	padding-block-start: var(--wp--preset--spacing--40);
+
+	// The open phone menu covers everything, the cookie banner too.
+	&:has(.wp-block-navigation__responsive-container.is-menu-open) {
+		z-index: 100000;
+	}
+
+	// The blur is on a layer of its own. On the header itself it would keep the
+	// open phone menu, a fixed element, inside the header.
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background-color: var(--wp--preset--color--base);
+
+		// 70% keeps the text readable over white. Solid without blur support.
+		@supports (backdrop-filter: blur(1px)) {
+			@media not (prefers-reduced-transparency: reduce) {
+				background-color: color-mix(in srgb, var(--wp--preset--color--base) 70%, transparent);
+				backdrop-filter: blur(40px) saturate(1.5);
+			}
+		}
+	}
+}
+
+// WordPress lets its admin bar scroll away on phones.
+@media screen and (max-width: 600px) {
+	:root {
+		--mosne-header-top: 0px;
+	}
+}

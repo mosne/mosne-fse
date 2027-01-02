@@ -11,7 +11,10 @@
 	@supports (backdrop-filter: blur(1px)) {
 		@media not (prefers-reduced-transparency: reduce) {
 			background-color: color-mix(in srgb, var(--wp--preset--color--base) 45%, transparent) !important;
-			backdrop-filter: blur(40px) saturate(1.5);
+
+			// Darker, so the links stay readable over a white picture. More
+			// saturation keeps the colors strong.
+			backdrop-filter: blur(40px) brightness(0.7) saturate(2);
 		}
 	}
 
