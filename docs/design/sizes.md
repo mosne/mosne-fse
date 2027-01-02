@@ -5,9 +5,10 @@ Agreed on 2026-12-25. The blocks, layouts, colours and shapes stay as designed; 
 | What | Size | Line height |
 | --- | --- | --- |
 | Page titles (`x-large`) | 27 to 40px | 1.1 |
-| Section titles, pills, blog titles (`large`) | 20 to 24px | 1.2, blog titles 1.25 |
+| Section titles, pills from 782px, blog titles (`large`) | 20 to 24px | 1.2, blog titles 1.25 |
 | Subtitles in articles (h3) | 18 to 20px | 1.3 |
 | Text, menu, site title (`medium`) | 16 to 18px | 1.65, site title 1.4 |
+| Pills below 782px (`$button-size-phone`) | 14 to 17px, smaller than `medium` only under 375px | 1.65 |
 | Buttons, small text (`small`) | 14 to 15px | 1.65 |
 
 | Space | Size |
