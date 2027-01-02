@@ -1,0 +1,42 @@
+// Two columns in the wide width: the second one starts at the left edge of the
+// content width, in line with the page title. The first one fills the space
+// before it: the dates on the Blog page, the circles on About and Contact.
+.mosne-post-list .wp-block-columns,
+.wp-block-columns.mosne-title-columns {
+	--mosne-columns-start: calc((100% - min(100%, var(--wp--style--global--content-size))) / 2);
+
+	// One above the other until there is room on the left. Below 782px,
+	// WordPress stacks the columns itself.
+	@media (782px <= width < 1100px) {
+		flex-wrap: wrap !important;
+		padding-inline-start: var(--mosne-columns-start) !important;
+
+		> .wp-block-column {
+			flex-basis: 100% !important;
+		}
+	}
+
+	@media (width >= 1100px) {
+		gap: 0;
+
+		> .wp-block-column:first-child {
+			flex: 0 0 var(--mosne-columns-start) !important;
+			box-sizing: border-box;
+			padding-inline-end: 1rem;
+		}
+
+		> .wp-block-column:last-child {
+			flex: 1 1 0 !important;
+		}
+	}
+}
+
+.wp-block-columns.mosne-title-columns > .wp-block-column:last-child > * {
+	max-width: var(--wp--style--global--content-size);
+}
+
+// The logo image has an empty margin of 9.1% of its width on each side. This
+// puts the logo itself, and not the margin, at the left edge.
+.wp-block-image.mosne-logo-start img {
+	transform: translateX(-9.1%);
+}

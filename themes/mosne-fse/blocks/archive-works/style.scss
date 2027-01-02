@@ -13,7 +13,6 @@
     margin: 0;
   }
   .mosne-archive-works{
-    margin-top: 10vh;
     display: grid;
     grid-template-columns: auto auto;
     &__section{
@@ -27,11 +26,13 @@
       font-size: var( --wp--preset--archive-works--year--font-size);
       font-weight: 400;
       line-height: 1.1;
-      margin-bottom: var(--wp--preset--spacing--80);
+      margin-bottom: var(--wp--preset--spacing--40);
       margin-top: 0;
       &.is-sticky{
         top:var(--wp--preset--archive-works--sticky-top);
         position: sticky;
+        // The space below a section, so the 20 stops in line with "... 1998".
+        margin-bottom: var(--wp--preset--spacing--80);
       }
     }
     // The big 20 on the left says it on screen.
