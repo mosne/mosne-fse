@@ -6,15 +6,25 @@
 	padding-inline: var(--wp--style--root--padding-left) var(--wp--style--root--padding-right);
 
 	// The colors of the page show through, blurred. The background stays solid in
-	// browsers without blur (Safari before 18) and for people who ask for less transparency.
+	// browsers without blur and for people who ask for less transparency.
+	// Don't write this as "not (prefers-reduced-transparency: reduce)": Safari
+	// and Firefox don't know that query, and skip everything inside.
 	// !important: the block sets its background color with !important too.
-	@supports (backdrop-filter: blur(1px)) {
-		@media not (prefers-reduced-transparency: reduce) {
-			background-color: color-mix(in srgb, var(--wp--preset--color--base) 45%, transparent) !important;
+	// The /*! */ comments make the build keep the prefix, for Safari before 18.
+	@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+		background-color: color-mix(in srgb, var(--wp--preset--color--base) 45%, transparent) !important;
 
-			// Darker, so the links stay readable over a white picture. More
-			// saturation keeps the colors strong.
-			backdrop-filter: blur(40px) brightness(0.7) saturate(2);
+		// Darker, so the links stay readable over a white picture. More
+		// saturation keeps the colors strong.
+		/*! autoprefixer: ignore next */
+		-webkit-backdrop-filter: blur(40px) brightness(0.7) saturate(2);
+		backdrop-filter: blur(40px) brightness(0.7) saturate(2);
+
+		@media (prefers-reduced-transparency: reduce) {
+			background-color: var(--wp--preset--color--base) !important;
+			/*! autoprefixer: ignore next */
+			-webkit-backdrop-filter: none;
+			backdrop-filter: none;
 		}
 	}
 

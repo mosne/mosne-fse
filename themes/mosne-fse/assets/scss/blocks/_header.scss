@@ -40,11 +40,19 @@
 		z-index: -1;
 		background-color: var(--wp--preset--color--base);
 
-		// 70% keeps the text readable over white. Solid without blur support.
-		@supports (backdrop-filter: blur(1px)) {
-			@media not (prefers-reduced-transparency: reduce) {
-				background-color: color-mix(in srgb, var(--wp--preset--color--base) 70%, transparent);
-				backdrop-filter: blur(40px) saturate(1.5);
+		// 70% keeps the text readable over white. Solid without blur support and
+		// with reduced transparency. See _navigation.scss for the order of the rules.
+		@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+			background-color: color-mix(in srgb, var(--wp--preset--color--base) 70%, transparent);
+			/*! autoprefixer: ignore next */
+			-webkit-backdrop-filter: blur(40px) saturate(1.5);
+			backdrop-filter: blur(40px) saturate(1.5);
+
+			@media (prefers-reduced-transparency: reduce) {
+				background-color: var(--wp--preset--color--base);
+				/*! autoprefixer: ignore next */
+				-webkit-backdrop-filter: none;
+				backdrop-filter: none;
 			}
 		}
 	}
