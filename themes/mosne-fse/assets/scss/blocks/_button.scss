@@ -10,7 +10,7 @@
       font-size: var(--wp--preset--font-size--large) !important;
       // The size of the "What we do" buttons, which are smaller on phones too.
       @include breakpoints(medium, max) {
-        font-size: var(--wp--preset--font-size--medium) !important;
+        font-size: $button-size-phone !important;
       }
       @include hover() {
         background-color: var(--wp--preset--color--contrast) !important;
