@@ -1,12 +1,38 @@
 // Compares the two exports made by publish-content.php, for publish-content.sh.
 //   node publish-content.mjs list <local.json> <live.json>
 //   node publish-content.mjs compare <local.json> <live.json> <folder>
+//   node publish-content.mjs images <images.json> <missing file names> <folder>
 // "compare" writes in the folder: new.json, and the old and new text of each
 // changed item. Exit code 3: nothing to publish.
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { basename } from 'node:path';
 
 const [ mode, localFile, liveFile, folder ] = process.argv.slice( 2 );
+
+// Copies the images to upload into the folder and adds them to new.json.
+if ( mode === 'images' ) {
+	const images = JSON.parse( readFileSync( localFile, 'utf8' ) );
+	const names = readFileSync( liveFile, 'utf8' ).split( '\n' ).filter( Boolean );
+	const lost = names.filter( ( name ) => ! images.find( ( image ) => image.name === name )?.source );
+	if ( lost.length ) {
+		process.stderr.write( `\nStopped: these images are in a text, but not on this Mac: ${ lost.join( ', ' ) }.\n` );
+		process.exit( 1 );
+	}
+	const content = JSON.parse( readFileSync( `${ folder }/new.json`, 'utf8' ) );
+	images.forEach( ( image, index ) => {
+		const { source, size, dimensions, ...rest } = image;
+		// One folder each: two images can have the same name in different months.
+		rest.file = `${ index }/${ basename( source ) }`;
+		mkdirSync( `${ folder }/images/${ index }`, { recursive: true } );
+		copyFileSync( source, `${ folder }/images/${ rest.file }` );
+		content.images.push( rest );
+		process.stdout.write( `  ${ image.path } (${ [ dimensions, `${ Math.ceil( size / 1024 ) } KB` ].filter( Boolean ).join( ', ' ) }), alternative text: ${ image.alt || 'none' }\n` );
+	} );
+	writeFileSync( `${ folder }/new.json`, JSON.stringify( content ) );
+	process.exit( 0 );
+}
+
 const local = JSON.parse( readFileSync( localFile, 'utf8' ) );
 const live = JSON.parse( readFileSync( liveFile, 'utf8' ) );
 const print = ( text ) => process.stdout.write( `${ text }\n` );
@@ -56,13 +82,9 @@ const readable = ( fields ) =>
 
 for ( const [ name, item ] of Object.entries( local.items ) ) {
 	const other = live.items[ name ];
-	if ( ! other && ! name.startsWith( 'wp_block:' ) ) {
-		process.stderr.write( `\nStopped: ${ label( name, item ) } is not on the live site, or has another address there. This command only updates what is already online.\n` );
-		process.exit( 1 );
-	}
 	const others = other ? differ( item.others, other.others ) : [];
 	if ( others.length ) {
-		warnings.push( `${ label( name, item ) }: ${ others.join( ', ' ) } also differ, and this command does not publish that.` );
+		warnings.push( `${ label( name, item ) }: ${ others.join( ', ' ) } differ on the live site, and this command does not publish that.` );
 	}
 	if ( other?.hash === item.hash ) {
 		continue;
@@ -75,7 +97,17 @@ for ( const [ name, item ] of Object.entries( local.items ) ) {
 	const before = new Set( references( other?.fields ) );
 	const itemNeeds = [ ...new Set( references( item.fields ) ) ].filter( ( need ) => ! before.has( need ) );
 	itemNeeds.forEach( ( need ) => needs.add( need ) );
-	publish[ name ] = { fields: item.fields, expected: other?.hash ?? '', needs: itemNeeds };
+	const [ type, path ] = [ name.slice( 0, name.indexOf( ':' ) ), name.slice( name.indexOf( ':' ) + 1 ) ];
+	if ( ! other ) {
+		needs.add( `new:${ name }` );
+		if ( path.includes( '/' ) ) {
+			needs.add( `{{page:${ path.slice( 0, path.lastIndexOf( '/' ) ) }}}` );
+		}
+	}
+	for ( const [ field, taxonomy ] of [ [ 'Categories', type === 'post' ? 'category' : 'work-category' ], [ 'Tags', 'post_tag' ] ] ) {
+		( item.fields[ field ] ?? '' ).split( ', ' ).filter( Boolean ).forEach( ( slug ) => needs.add( `term:${ taxonomy }:${ slug }` ) );
+	}
+	publish[ name ] = { fields: item.fields, expected: other?.hash ?? '', needs: itemNeeds, ...( other ? {} : { create: item.create } ) };
 	const file = String( ++number ).padStart( 2, '0' );
 	writeFileSync( `${ folder }/old/${ file }`, other ? readable( other.fields ) : '' );
 	writeFileSync( `${ folder }/new/${ file }`, readable( item.fields ) );
@@ -84,8 +116,9 @@ for ( const [ name, item ] of Object.entries( local.items ) ) {
 
 const created = new Set( Object.keys( publish ).filter( ( name ) => ! publish[ name ].expected ) );
 writeFileSync( `${ folder }/needs`, [ ...needs ].filter( ( need ) => ! created.has( need.slice( 2, -2 ) ) ).map( ( need ) => `${ need }\n` ).join( '' ) );
-writeFileSync( `${ folder }/new.json`, JSON.stringify( { items: publish } ) );
+writeFileSync( `${ folder }/new.json`, JSON.stringify( { items: publish, images: [] } ) );
 writeFileSync( `${ folder }/edited`, edited.map( ( line ) => `  ${ line }\n` ).join( '' ) );
 writeFileSync( `${ folder }/warnings`, warnings.map( ( line ) => `  ${ line }\n` ).join( '' ) );
-writeFileSync( `${ folder }/url`, Object.values( live.items ).find( ( item ) => item.url )?.url ?? `${ live.home }/` );
+const main = Object.keys( publish ).find( ( name ) => local.items[ name ].url );
+writeFileSync( `${ folder }/url`, main ? live.items[ main ]?.url ?? local.items[ main ].url.replace( local.home, live.home ) : `${ live.home }/` );
 process.exit( number ? 0 : 3 );

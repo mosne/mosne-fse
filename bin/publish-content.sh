@@ -1,7 +1,7 @@
 #!/bin/bash
 # Publishes pages, posts, works and synced patterns from the local site on the
-# live site, after a confirmation. Only the items you name and the patterns they
-# use. It never imports a database.
+# live site, after a confirmation. Only the items you name, with the patterns and
+# the new images they use. It never imports a database.
 # Setup and use: docs/development/publishing.md
 root=$(cd "$(dirname "$0")/.." && pwd)
 live_folder='' # live() runs in the live site's folder.
@@ -52,8 +52,9 @@ if [ "$mode" = restore ]; then
 	[ -n "$save" ] || fail "there is no publication to undo."
 	say "This puts back the texts of $home as they were before ${save#publish-content-}:"
 	live "cat \"\$saves/$save/titles\"" < /dev/null
+	say "New items go to the Trash. New images are removed from the live Media Library, and stay on this Mac."
 	confirm "Undo this publication on $home?"
-	live "wp eval-file \"\$saves/$save/publish-content.php\" undo \"\$saves/$save\" && mv \"\$saves/$save\" \"\$saves/$save.restored\"" < /dev/null > /dev/null ||
+	live "wp eval-file \"\$saves/$save/publish-content.php\" undo \"\$saves/$save\" && mv \"\$saves/$save\" \"\$saves/$save.restored\"" < /dev/null | sed -n '/image/s/^/  /p' ||
 		fail "the publication was not undone."
 	empty_cache
 	say "Done. $home has its old texts again. The local site did not change."
@@ -110,16 +111,25 @@ for title in "$work"/new/*.title; do
 	(cd "$work" && git diff --no-index --no-color --word-diff=plain --unified=0 "old/$file" "new/$file" || true) | sed -e '1,/^+++/d' -e '/^@@/d'
 done
 
-missing=
+mkdir "$work/images"
 if [ -s "$work/needs" ]; then
 	needs=()
 	while read -r need; do needs+=("$need"); done < "$work/needs"
-	missing=$(live "wp eval-file - missing$(printf ' %q' "${needs[@]}")" < "$helper" | sed '/^$/d')
-fi
-if [ -n "$missing" ]; then
-	say "Not on the live site yet:"
-	sed 's/^/  /' <<< "$missing"
-	fail "add them on $home first: upload an image to its Media Library with the same file name. Nothing was changed on the live site."
+	live "wp eval-file - missing$(printf ' %q' "${needs[@]}")" < "$helper" | sed '/^$/d' > "$work/missing"
+	sed -n 's/^image	//p' "$work/missing" > "$work/missing-images"
+	if grep -q '^other	' "$work/missing"; then
+		say "Not on the live site yet:"
+		sed -n 's/^other	/  /p' "$work/missing"
+		fail "add that on $home first, or name it in the same command if it is new on the local site. Nothing was changed on the live site."
+	fi
+	if [ -s "$work/missing-images" ]; then
+		images=()
+		while read -r image; do images+=("$image"); done < "$work/missing-images"
+		on_local images "${images[@]}" > "$work/images.json"
+		say "New images to upload:"
+		node "$root/bin/publish-content.mjs" images "$work/images.json" "$work/missing-images" "$work" | tee "$work/images-list"
+		sed 's/^  /  New image: /; s/, alternative text.*//' "$work/images-list" >> "$work/titles"
+	fi
 fi
 
 word=yes
@@ -138,7 +148,7 @@ confirm "Publish this on $home?" "$word"
 # --- Publish ------------------------------------------------------------------
 
 cp "$helper" "$work/publish-content.php"
-COPYFILE_DISABLE=1 tar --no-xattrs -cf - -C "$work" new.json titles publish-content.php |
+COPYFILE_DISABLE=1 tar --no-xattrs -cf - -C "$work" new.json titles publish-content.php images |
 	live "save=\$saves/upload-content-$stamp; mkdir -p \"\$saves\"; mkdir -m 700 \"\$save\"; tar xf - -C \"\$save\"" ||
 	fail "the texts did not arrive. Nothing was changed on the live site."
 applying=1

@@ -55,16 +55,22 @@ Pages, posts, works and synced patterns are in the database, not in Git. Edit th
 | `npm run publish-content -- contact` | Shows the same, asks you to type `yes`, then publishes |
 | `npm run publish-content -- --restore` | Undoes the last publication, after you type `yes` |
 
-Name an item by its address or its path, such as `home`, `about/paolo-tesei` or `works/simo-neri-2026`. You can name several.
+Name an item by its address or its path, such as `home`, `about/paolo-tesei` or `works/simo-neri-2026`. You can name several. A new item must be published on the local site first.
 
-**Published:** title, text, excerpt, featured image, and Yoast's title, description and sharing image. The synced patterns an item uses go with it, and a new pattern is created on the live site. A pattern changes on every page that uses it.
+**Published:**
+
+- **Every item:** title, text, excerpt, featured image, template, and Yoast's title, description and sharing image.
+- **Works:** also gallery, color, link and categories. **Posts:** also categories and tags.
+- **New pages, posts and works:** created with the same address, date and order. Publish a new parent page before its children, or name both.
+- **New images:** uploaded to the same month folder, with their title, caption, description and alternative text. WordPress makes the other sizes on the server. The preview lists them, with their weight.
+- **Synced patterns** that the item uses, new or changed. A pattern changes on every page that uses it.
 
 **Not published:**
 
-- New pages, posts and works, and a changed address. Create them in the live editor first.
-- New images. Upload them to the live Media Library first, with the same file name: the command stops and lists the missing ones.
-- A work's gallery, color and link, and all categories and tags. The command warns when they differ.
-- Menus, settings, and templates saved in the Site Editor.
+- A changed address, date or order of an item that is already online. `--list` shows a different date or order.
+- Changes to an image that is already online, such as its alternative text or a new file with the same name: an image is recognised by its file name.
+- New categories and tags. Create them on the live site first: the command stops and lists the missing ones.
+- Menus, settings, and templates saved in the Site Editor. Add a new page to the menu by hand.
 
 What it does for you:
 
@@ -72,6 +78,7 @@ What it does for you:
 - **Edited on the live site:** if the live text was never on this Mac, it warns you and asks you to type `replace` instead of `yes`.
 - **Backup:** it saves the old version on the server and on the Mac, in `backups/live-content/` next to the WP-CLI script. WordPress keeps a revision too.
 - **If something fails:** it puts the old texts back by itself.
+- **Undo:** the old version comes back, new items go to the Trash, and the images uploaded with them are removed from the live Media Library. An image that something else uses by then stays. They all stay on the Mac. The undo stops if an item was edited on the live site since.
 
 After publishing, check the page in a browser, and note changes to Yoast texts in [SEO](../product/seo.md#in-the-content).
 
