@@ -1,0 +1,82 @@
+// Hover animation of all the button styles and of the Modal buttons: a color
+// comes in from the left, and the text is underlined. Only with a mouse or a
+// trackpad, and on keyboard focus. Without movement, the color changes at once.
+$fill-speed: 0.35s;
+$button: ".wp-block-button > .wp-block-button__link";
+$pink: ".wp-block-button:not(.is-style-outline) > .wp-block-button__link:not(.has-background)";
+
+@mixin filled {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+
+  &:focus-visible {
+    @content;
+  }
+}
+
+#{$button},
+.wp-block-mosne-blocks-modal__button {
+  --mosne-button-fill: var(--wp--preset--color--contrast);
+
+  background-image: linear-gradient(var(--mosne-button-fill) 0 0);
+  background-repeat: no-repeat;
+  background-size: 0 100%;
+
+  @include filled {
+    background-size: 100% 100%;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-size $fill-speed ease-out, color $fill-speed ease-out;
+  }
+}
+
+// The pink buttons. The light gray hardly shows on them, so a stronger pink comes in.
+// theme.json changes their color at once on hover and after a click: keep it.
+#{$pink} {
+  --mosne-button-fill: var(--wp--preset--color--secondary);
+
+  background-color: var(--wp--preset--color--primary);
+  color: var(--wp--preset--color--base);
+}
+
+#{$button} {
+  @include filled {
+    // The color classes are !important too.
+    color: var(--wp--preset--color--base) !important;
+    // Once filled, so that no line of the first color shows around the new one.
+    background-color: var(--mosne-button-fill) !important;
+    border-color: var(--mosne-button-fill);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: background-size $fill-speed ease-out, color $fill-speed ease-out, background-color 0s $fill-speed;
+    }
+  }
+}
+
+// On the white footer, the outline of the focus has to be dark.
+footer #{$button}.has-base-background-color:focus-visible {
+  outline: 2px solid var(--wp--preset--color--base);
+  outline-offset: 2px;
+}
+
+// The plus sign makes a quarter turn.
+.wp-block-mosne-blocks-modal__button {
+  @media (prefers-reduced-motion: no-preference) {
+    &::after {
+      transition: rotate $fill-speed ease-out;
+    }
+
+    @include filled {
+      &::after {
+        rotate: 90deg;
+      }
+    }
+  }
+}
