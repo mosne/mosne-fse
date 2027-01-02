@@ -23,5 +23,6 @@ Agreed on 2026-12-25. The blocks, layouts, colours and shapes stay as designed; 
 - Styles saved in the Site Editor win over `theme.json`: they set h1 to `x-large`, h2 to `large` and h3 to `medium`, so the larger heading sizes in `theme.json` never show.
 - The step buttons of "Our process" take the size of the pills on phones below 1024px already, because their columns are narrow (`assets/scss/blocks/_modal.scss`).
 - Quotes: corners of 23px on a phone to 30px, the visible corners of the small buttons (`theme.json`). The strip of checks on the right is 15px wide, and 45px from 782px (`assets/scss/blocks/_quote.scss`). The checks are those of the selected works on hover. The color can be changed on each quote.
+- Write `0px`, not `0`, for the page padding in `theme.json` (`styles.spacing.padding`). WordPress also uses these values in a `clamp()` for the open phone menu, where a `0` without a unit removes all the padding.
 - On the home page, the h2 titles are regular and go from 20.7px on a phone to 28.8px, as on the live site (`_sizes.scss`). The other pages keep bold titles.
 - The years on the works archive are regular and very large: `clamp(2rem, 10vw, 10rem)`, their original size.
