@@ -1,8 +1,9 @@
-// Hover animation of the buttons: a color comes in from the left. Only with a
-// mouse or a trackpad, and on keyboard focus. Without movement, the color
-// changes at once. The outlined style has its own hover, in _button.scss.
+// Hover animation of all the button styles and of the Modal buttons: a color
+// comes in from the left, and the text is underlined. Only with a mouse or a
+// trackpad, and on keyboard focus. Without movement, the color changes at once.
 $fill-speed: 0.35s;
-$button: ":not(.is-style-outline) > .wp-block-button__link";
+$button: ".wp-block-button > .wp-block-button__link";
+$pink: ".wp-block-button:not(.is-style-outline) > .wp-block-button__link:not(.has-background)";
 
 @mixin filled {
   @media (hover: hover) and (pointer: fine) {
@@ -26,6 +27,9 @@ $button: ":not(.is-style-outline) > .wp-block-button__link";
 
   @include filled {
     background-size: 100% 100%;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -35,7 +39,7 @@ $button: ":not(.is-style-outline) > .wp-block-button__link";
 
 // The pink buttons. The light gray hardly shows on them, so a stronger pink comes in.
 // theme.json changes their color at once on hover and after a click: keep it.
-#{$button}:not(.has-background) {
+#{$pink} {
   --mosne-button-fill: var(--wp--preset--color--secondary);
 
   background-color: var(--wp--preset--color--primary);
@@ -48,6 +52,7 @@ $button: ":not(.is-style-outline) > .wp-block-button__link";
     color: var(--wp--preset--color--base) !important;
     // Once filled, so that no line of the first color shows around the new one.
     background-color: var(--mosne-button-fill) !important;
+    border-color: var(--mosne-button-fill);
 
     @media (prefers-reduced-motion: no-preference) {
       transition: background-size $fill-speed ease-out, color $fill-speed ease-out, background-color 0s $fill-speed;

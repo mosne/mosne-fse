@@ -37,6 +37,6 @@ Agreed on 2026-12-25. The blocks, layouts, colours and shapes stay as designed; 
 
 ## Hover on buttons
 
-On hover, a color comes in from the left in 0.35 seconds (`assets/scss/blocks/_button-fill.scss`). It is the light gray `contrast`, and the stronger pink `secondary` on the pink buttons, where the gray hardly shows. The plus sign of the Modal buttons makes a quarter turn. It needs a mouse or a trackpad, or keyboard focus. With reduced motion, the color changes at once.
+On hover, a color comes in from the left in 0.35 seconds and the text is underlined, on all the button styles and the Modal buttons (`assets/scss/blocks/_button-fill.scss`). It is the light gray `contrast`, and the stronger pink `secondary` on the pink buttons, where the gray hardly shows. The plus sign of the Modal buttons makes a quarter turn. It needs a mouse or a trackpad, or keyboard focus. With reduced motion, the color changes at once.
 
-The outlined buttons, the gallery arrows and the round search button change color at once. The icon buttons of the Contact page have no hover effect from the theme.
+The gallery arrows and the round search button change color at once. The icon buttons of the Contact page have no hover effect from the theme.
