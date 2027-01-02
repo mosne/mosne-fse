@@ -31,5 +31,5 @@ Agreed on 2026-12-25. The blocks, layouts, colours and shapes stay as designed; 
 - `--mosne-header-height` is the 48px logo and the space around it. `--mosne-below-header` is where other sticky elements stop, such as the years of the works archive, and where links inside a page stop. Use it for new ones.
 - The phone menu slides in from the right in 0.5s, and not with reduced motion. `--mosne-menu-from` sets the side. It closes at once, because the core block removes its layout when it closes.
 - On the home page, the h2 titles are regular and go from 20.7px on a phone to 28.8px, as on the live site (`_sizes.scss`). The other pages keep bold titles.
-- The years on the works archive are regular and very large: `clamp(2rem, 10vw, 10rem)`, their original size.
+- The years on the works archive are regular and very large: `clamp(2rem, 10vw, 10rem)`, their original size. The space below them is the spacing preset 40.
 - The page titles of About, Blog, Works and Contact start at the same point and height, at the left edge of the content width. On the Blog page the post titles start there too (`mosne-post-list` in `_query.scss`): the date sits in the space before them from 1100px, and above them on smaller screens.
