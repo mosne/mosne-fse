@@ -45,7 +45,7 @@ save_local() {
 	local prefix file
 	prefix=$(wp config get table_prefix)
 	file="$backups/$(date +%Y%m%d-%H%M%S).$prefix.sql"
-	wp db export "$file" --quiet
+	wp db export "$file" --default-character-set=utf8mb4 --quiet # Keeps emojis.
 	echo "$file"
 }
 
