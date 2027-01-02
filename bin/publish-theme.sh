@@ -2,16 +2,10 @@
 # Publishes the theme's changed files on the live site, after a confirmation.
 # It never touches the database, the uploads or the plugins.
 # Setup and use: docs/development/publishing.md
-set -euo pipefail
-umask 077
-export LC_ALL=C # The same sorting for every tool.
-
 theme=themes/mosne-fse
 root=$(cd "$(dirname "$0")/.." && pwd)
-config="$root/.env.live"
-
-say() { printf '\n%s\n' "$*"; }
-fail() { printf '\nStopped: %s\n' "$*" >&2; exit 1; }
+live_folder="/wp-content/$theme" # live() runs in the live theme's folder.
+. "$root/bin/publish-shared.sh"
 
 mode=publish
 case "${1:-}" in
@@ -19,40 +13,10 @@ case "${1:-}" in
 	--check | --restore) mode=${1#--} ;;
 	*) fail "unknown option $1. Use --check, --restore, or no option to publish." ;;
 esac
-
-[ -f "$config" ] || fail "there is no .env.live file. Copy bin/env.live.example to .env.live and fill it in."
-# shellcheck disable=SC1090
-. "$config"
-for name in LIVE_SSH LIVE_PATH LOCAL_WP; do
-	[ -n "${!name:-}" ] || fail "$name is empty in .env.live."
-done
-
-work=$(mktemp -d)
-stamp=$(date +%Y%m%d-%H%M%S)
 installing=
-
-# --- The live side ------------------------------------------------------------
-
-# BatchMode never asks for a password. An unknown server is refused: the first
-# connection is made by hand. All the steps share one connection.
-ssh_options=(-o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=30 -o StrictHostKeyChecking=yes -o LogLevel=ERROR
-	-o ControlMaster=auto -o ControlPersist=60 -o "ControlPath=$work/ssh")
-
-# Runs in the live theme's folder. $saves is where the server keeps each
-# publication, outside the public folder.
-live() {
-	local script
-	script="set -euo pipefail; umask 022; saves=\$HOME/mosne-publish; cd $(printf '%q' "$LIVE_PATH/wp-content/$theme"); $1"
-	ssh "${ssh_options[@]}" "$LIVE_SSH" "bash -lc $(printf '%q' "$script")"
-}
 
 # Prints "checksum  path" for each file of a folder, in the same order everywhere.
 live_sums='find . -type f ! -name "*.publish-tmp" -exec md5sum {} + | sed "s#  \./#  #"'
-
-empty_cache() {
-	live 'wp litespeed-purge all' < /dev/null > /dev/null ||
-		say "The cache could not be emptied. Empty it in the LiteSpeed Cache plugin, or visitors keep the old version."
-}
 
 # Puts back the files saved on the server. New files are moved out, not deleted.
 put_back='
@@ -72,19 +36,11 @@ finish() {
 			say "The old files could not be put back. They are on the server in ~/mosne-publish/publish-theme-$stamp/before, and on this Mac in $backup."
 		fi
 	fi
-	ssh "${ssh_options[@]}" -O exit "$LIVE_SSH" > /dev/null 2>&1 || true
-	rm -rf "$work"
+	close_connection
 	exit "$status"
 }
 trap finish EXIT
 trap 'exit 130' INT TERM
-
-confirm() {
-	local answer=
-	printf '\n%s Type yes to continue: ' "$1"
-	read -r answer || true
-	[ "$answer" = yes ] || fail "nothing was changed on the live site."
-}
 
 live 'test -f style.css && test -f ../../../wp-config.php && command -v wp > /dev/null' < /dev/null ||
 	fail "can't reach the live theme. Check that your IP address is authorized in cPanel, then LIVE_SSH and LIVE_PATH."
@@ -229,12 +185,7 @@ while read -r line; do
 done < "$work/arrived"
 empty_cache
 
-code=$(curl -s -o "$work/page" -w '%{http_code}' --max-time 30 "$home/" || true)
-case "$code" in
-	5*) fail "the home page answers with error $code." ;;
-	200) ! grep -qi 'there has been a critical error' "$work/page" || fail "the home page shows a critical error." ;;
-	*) say "The home page could not be checked from here (answer: $code). Open it in a browser now." ;;
-esac
+check_page "$home/"
 installing=
 
 say "Published on $home. The old files are on this Mac in $backup.

@@ -20,7 +20,7 @@ The `wp-content` folder of mosne.it, organised like the mosne-ai scaffold (https
 ## Rules
 
 - The site is live on mosne.it since 2026-12-29. Work on the local site first and let Paolo check it there. Every change on live needs Paolo's own yes for that change. Read `docs/development/publishing.md` first. Don't add an upload workflow without explicit approval.
-- `npm run publish-theme` uploads the theme's changed files to live. Run `npm run publish-theme -- --check` first, show Paolo what will change, and publish only after Paolo's yes for it.
+- `npm run publish-theme` uploads the theme's changed files to live, and `npm run publish-content` the pages, posts, works and synced patterns you name. Run the one you need with `-- --check` first, show Paolo what will change, and publish only after Paolo's yes for it.
 - Merging into `main` publishes nothing. After a change on live, bring `main` in line with a pull request, and update the matching document in `docs/` in the same pull request.
 - Templates and template parts saved in the Site Editor win over the theme's files. Check for a saved copy before changing one.
 - Existing pages and works store the names of the ACF blocks (`acf/*`), the ACF fields (`color`, `link`, `images`), the `works` post type and the `work-category` taxonomy. Don't rename or remove one before its content is converted.

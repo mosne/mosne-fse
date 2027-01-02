@@ -44,21 +44,42 @@ A template or template part changed in the Site Editor is saved in the database,
 
 On the live site this applies at least to the footer, the search results and the blog's category pages (`archive.html`). The small links at the bottom of the footer are a navigation menu, "Footer navigation". Menus are in the database too, so change them in the Site Editor.
 
-## Texts and Yoast fields
+## Content: `npm run publish-content`
 
-They are in the database, not in Git. To publish several at once, use a script run with WP-CLI on the server, as on 2026-12-29:
+Pages, posts, works and synced patterns are in the database, not in Git. Edit them on the local site, then publish the ones you name. It uses the same `.env.live` file, and the local site must be running.
 
-- It saves with WordPress's own functions, such as `wp_update_post()` and `update_post_meta()`, so WordPress keeps a revision of each text.
-- Before each save, it checks the ID, the type, the slug and the original text. If someone edited the item on the live site in the meantime, it skips it and lists it.
-- It writes the old values to a file first, to put back one item or everything.
-- Run it once without saving, read the list, then run it for real.
-- Existing content has the same IDs on both sites, because the local site is a copy of the live one. Content and images created locally since then get new IDs on the live site.
+| Command | What it does |
+| --- | --- |
+| `npm run publish-content -- --list` | Lists everything that differs between the two sites. Changes nothing |
+| `npm run publish-content -- --check contact` | Shows the old and new text of one page. Changes nothing |
+| `npm run publish-content -- contact` | Shows the same, asks you to type `yes`, then publishes |
+| `npm run publish-content -- --restore` | Undoes the last publication, after you type `yes` |
 
-Note each change in [SEO](../product/seo.md#in-the-content).
+Name an item by its address or its path, such as `home`, `about/paolo-tesei` or `works/simo-neri-2026`. You can name several.
+
+**Published:** title, text, excerpt, featured image, and Yoast's title, description and sharing image. The synced patterns an item uses go with it, and a new pattern is created on the live site. A pattern changes on every page that uses it.
+
+**Not published:**
+
+- New pages, posts and works, and a changed address. Create them in the live editor first.
+- New images. Upload them to the live Media Library first, with the same file name: the command stops and lists the missing ones.
+- A work's gallery, color and link, and all categories and tags. The command warns when they differ.
+- Menus, settings, and templates saved in the Site Editor.
+
+What it does for you:
+
+- **IDs and addresses:** they differ between the two sites, so it translates them.
+- **Edited on the live site:** if the live text was never on this Mac, it warns you and asks you to type `replace` instead of `yes`.
+- **Backup:** it saves the old version on the server and on the Mac, in `backups/live-content/` next to the WP-CLI script. WordPress keeps a revision too.
+- **If something fails:** it puts the old texts back by itself.
+
+After publishing, check the page in a browser, and note changes to Yoast texts in [SEO](../product/seo.md#in-the-content).
+
+For anything this command doesn't cover, use a script run with WP-CLI on the server. It must check the original value before each save, write the old values to a file first, and use WordPress's own functions. Run it once without saving, then for real.
 
 ## Go back
 
-For theme files, use `npm run publish-theme -- --restore`. Otherwise, put back the saved files, the saved Site Editor copy or the old values, then empty the cache. A full copy of the database and files, made just before the first publication, is on the Mac. It is for emergencies only.
+Use `npm run publish-theme -- --restore` for theme files and `npm run publish-content -- --restore` for content. Otherwise, put back the saved files, the saved Site Editor copy or the old values, then empty the cache. A full copy of the database and files, made just before the first publication, is on the Mac. It is for emergencies only.
 
 ## Not tested yet
 

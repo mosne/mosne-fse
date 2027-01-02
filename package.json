@@ -12,6 +12,7 @@
 		"start": "node bin/blocks.mjs start",
 		"new-block": "node bin/blocks.mjs new",
 		"publish-theme": "bash bin/publish-theme.sh",
+		"publish-content": "bash bin/publish-content.sh",
 		"pull-live": "bash bin/pull-live.sh"
 	},
 	"engines": {
