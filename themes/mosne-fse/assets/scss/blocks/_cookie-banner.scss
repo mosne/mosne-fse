@@ -22,3 +22,15 @@
 		transform: none;
 	}
 }
+
+// "manage consent" in the footer menu is a button that looks like the links
+// next to it. inc/manage-consent.php makes it.
+.wp-block-navigation button.wp-block-navigation-item__content.cmplz-manage-consent {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	cursor: pointer;
+}
