@@ -1,0 +1,12 @@
+@use '../_config/variables' as *;
+
+// The Modal block in a column, such as the steps of "Our process" on the About
+// page. Narrow columns and phones take the text size of the other buttons there.
+.wp-block-column > .wp-block-mosne-blocks-modal {
+  --mosne-modal-padding: 1.25em 2em;
+  --mosne-modal-icon-inset: 0.9em;
+
+  @media (max-width: 1023px) {
+    font-size: $button-size-phone !important; // The font size presets are !important too.
+  }
+}

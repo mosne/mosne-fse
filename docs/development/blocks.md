@@ -92,7 +92,7 @@ Such a block declares `viewScriptModule` in its `block.json`, and its `view.js` 
 
 ## Modal
 
-`mosne-blocks/modal` is a colored button that opens its content in a window over the page. The home page uses it for the services in "What we do".
+`mosne-blocks/modal` is a colored button that opens its content in a window over the page. The home page uses it for the services in "What we do". The About page uses it for the steps of "Our process".
 
 - **Settings:** the text of the button, its colors, font size and corners. The window takes the same colors and corners. It holds any blocks: in the editor, they show under the button while the block is selected.
 - **Why our own block:** WordPress 7.2 has no modal block. A [`core/dialog` block](https://github.com/WordPress/gutenberg/pull/71618) is proposed in Gutenberg but not merged, checked in December 2026. Once WordPress has one, consider moving to it.
