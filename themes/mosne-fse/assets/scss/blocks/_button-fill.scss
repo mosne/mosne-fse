@@ -1,8 +1,8 @@
-// Hover animation of the footer buttons and of the Modal buttons: the light gray
-// of the other buttons rises from the bottom, and the text turns dark. Only with
-// a mouse or a trackpad, and on keyboard focus. Without movement, the color
-// changes at once.
+// Hover animation of the buttons: a color comes in from the left. Only with a
+// mouse or a trackpad, and on keyboard focus. Without movement, the color
+// changes at once. The outlined style has its own hover, in _button.scss.
 $fill-speed: 0.35s;
+$button: ":not(.is-style-outline) > .wp-block-button__link";
 
 @mixin filled {
   @media (hover: hover) and (pointer: fine) {
@@ -16,9 +16,13 @@ $fill-speed: 0.35s;
   }
 }
 
-footer .wp-block-button__link.has-base-background-color,
+#{$button},
 .wp-block-mosne-blocks-modal__button {
-  background: linear-gradient(var(--wp--preset--color--contrast) 0 0) center bottom / 100% 0 no-repeat;
+  --mosne-button-fill: var(--wp--preset--color--contrast);
+
+  background-image: linear-gradient(var(--mosne-button-fill) 0 0);
+  background-repeat: no-repeat;
+  background-size: 0 100%;
 
   @include filled {
     background-size: 100% 100%;
@@ -29,22 +33,32 @@ footer .wp-block-button__link.has-base-background-color,
   }
 }
 
-footer .wp-block-button__link.has-base-background-color {
+// The pink buttons. The light gray hardly shows on them, so a stronger pink comes in.
+// theme.json changes their color at once on hover and after a click: keep it.
+#{$button}:not(.has-background) {
+  --mosne-button-fill: var(--wp--preset--color--secondary);
+
+  background-color: var(--wp--preset--color--primary);
+  color: var(--wp--preset--color--base);
+}
+
+#{$button} {
   @include filled {
     // The color classes are !important too.
     color: var(--wp--preset--color--base) !important;
-    // Once filled, so that no dark line shows around the gray.
-    background-color: var(--wp--preset--color--contrast) !important;
+    // Once filled, so that no line of the first color shows around the new one.
+    background-color: var(--mosne-button-fill) !important;
 
     @media (prefers-reduced-motion: no-preference) {
       transition: background-size $fill-speed ease-out, color $fill-speed ease-out, background-color 0s $fill-speed;
     }
   }
+}
 
-  &:focus-visible {
-    outline: 2px solid var(--wp--preset--color--base);
-    outline-offset: 2px;
-  }
+// On the white footer, the outline of the focus has to be dark.
+footer #{$button}.has-base-background-color:focus-visible {
+  outline: 2px solid var(--wp--preset--color--base);
+  outline-offset: 2px;
 }
 
 // The plus sign makes a quarter turn.

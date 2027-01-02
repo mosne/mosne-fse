@@ -12,10 +12,6 @@
       @include breakpoints(medium, max) {
         font-size: $button-size-phone !important;
       }
-      @include hover() {
-        background-color: var(--wp--preset--color--contrast) !important;
-        color: var(--wp--preset--color--base) !important;
-      }
     }
   }
 
