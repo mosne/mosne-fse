@@ -600,7 +600,12 @@
 			},
 			"core/quote": {
 				"border": {
-					"width": "1px"
+					"radius": "clamp(23px, 20.5px + 0.66vw, 30px)",
+					"width": "0"
+				},
+				"color": {
+					"background": "var:preset|color|vivid-green-cyan",
+					"text": "var:preset|color|base"
 				},
 				"elements": {
 					"cite": {
@@ -612,8 +617,10 @@
 				},
 				"spacing": {
 					"padding": {
-						"left": "var(--wp--preset--spacing--30)",
-						"right": "var(--wp--preset--spacing--30)"
+						"bottom": "var:preset|spacing|50",
+						"left": "var:preset|spacing|60",
+						"right": "var:preset|spacing|60",
+						"top": "var:preset|spacing|50"
 					}
 				}
 			},
