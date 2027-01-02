@@ -34,3 +34,7 @@ Agreed on 2026-12-25. The blocks, layouts, colours and shapes stay as designed; 
 - The years on the works archive are regular and very large: `clamp(2rem, 10vw, 10rem)`, their original size. The space below them is the spacing preset 40.
 - The page titles of About, Blog, Works and Contact start at the same point and height, at the left edge of the content width. On the Blog page the post titles start there too (`mosne-post-list` in `_columns.scss`): the date sits in the space before them from 1100px, and above them on smaller screens.
 - On Contact, and in the circle sections of About, everything starts at one of two edges: section titles, lines and circles at the wide width, the rest at the page title. The French texts have a third one. The class `mosne-title-columns` on a Columns block puts its second column at the page title, and `mosne-logo-start` on the logo image does it for the logo.
+
+## Hover on buttons
+
+The light gray `contrast` is the hover color of the buttons, except the round search button, which turns pink (`primary`). On the dark buttons of the footer and on the buttons of the Modal block, it rises from the bottom in 0.35 seconds, and the plus sign of the Modal buttons makes a quarter turn (`assets/scss/blocks/_button-fill.scss`). It needs a mouse or a trackpad, or keyboard focus. With reduced motion, the color changes at once.
