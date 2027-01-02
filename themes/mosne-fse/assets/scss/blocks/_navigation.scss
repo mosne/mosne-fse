@@ -1,0 +1,43 @@
+// The open phone menu. The selector is this long to win over the core styles.
+.wp-block-navigation .wp-block-navigation__responsive-container.is-menu-open.has-modal-open {
+	--mosne-menu-from: 100%; // Slides in from the right. -100% is from the left.
+
+	// Same side padding as the page, so the X lines up with the menu icon.
+	padding-inline: var(--wp--style--root--padding-left) var(--wp--style--root--padding-right);
+
+	// The colors of the page show through, blurred. The background stays solid in
+	// browsers without blur (Safari before 18) and for people who ask for less transparency.
+	// !important: the block sets its background color with !important too.
+	@supports (backdrop-filter: blur(1px)) {
+		@media not (prefers-reduced-transparency: reduce) {
+			background-color: color-mix(in srgb, var(--wp--preset--color--base) 45%, transparent) !important;
+			backdrop-filter: blur(40px) saturate(1.5);
+		}
+	}
+
+	// Replaces the short fade of the core styles. Starts fast, slows down at the end.
+	@media (prefers-reduced-motion: no-preference) {
+		animation: mosne-menu-slide-in 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	// The menu icon is centered in the 48px of the logo: 12px above a 24px icon.
+	.wp-block-navigation__responsive-container-close {
+		inset-block-start: 12px;
+	}
+
+	// A little more space before the links.
+	.wp-block-navigation__responsive-container-content {
+		padding-inline-start: var(--wp--preset--spacing--30);
+	}
+
+	// The size of the h2 titles on a phone.
+	.wp-block-navigation-item {
+		font-size: var(--wp--preset--font-size--large);
+	}
+}
+
+@keyframes mosne-menu-slide-in {
+	from {
+		transform: translateX(var(--mosne-menu-from));
+	}
+}
